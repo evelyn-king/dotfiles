@@ -5,7 +5,7 @@
 - The repo root is the chezmoi source state for files under `$HOME`.
 - `.chezmoidata/` carries template data; `.chezmoitemplates/` carries bodies shared
   between several rendered files.
-- `nix/`, `docs/` and the top-level Markdown are repo content. `.chezmoiignore`
+- `homebrew/`, `docs/` and the top-level Markdown are repo content. `.chezmoiignore`
   lists them and they are never applied to `$HOME`.
 
 ## Branching
@@ -37,25 +37,33 @@
   `dot_config/ghostty/config.tmpl` that include it.
 - Declare runtimes and global CLI tools in `dot_config/mise/conf.d/`, Omarchy
   system packages in `.chezmoidata/packages.yaml`, and macOS system packages
-  in `nix/flake.nix`. Ubuntu native packages belong in `[bootstrap.packages]`
+  in `homebrew/Brewfile`. Ubuntu native packages belong in `[bootstrap.packages]`
   in `dot_config/mise/conf.d/20-ubuntu.toml`. Do not declare the same tool in
   mise's `[tools]` and a system package list. Native Python remains an OS
   dependency; mise owns the development interpreter.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
   `~/.local/bin` on every host. Other hooks call `$HOME/.local/bin/mise` by path.
-  Do not add mise to Nix or the Omarchy package list.
+  Do not add mise to the Brewfile or the Omarchy package list.
 - Ubuntu support targets 26.04 x86_64 headless hosts. Keep distribution
   detection in `.chezmoitemplates/ubuntu-detect.tmpl`. The Ubuntu before-hook
   applies native files/packages, including its APT recommendation policy; the
   shared tool hook applies tools only. Chezmoi owns dotfiles and shell startup.
 - Keep mise declarations as plain TOML: installation and locking read the
   source files directly, without chezmoi rendering.
-- `dot_config/mise/mise.lock` and `nix/flake.lock` are repo content. Never apply
-  them to `$HOME`; mise rewrites its lock in place and a second copy diverges.
+- `dot_config/mise/mise.lock` and `homebrew/Brewfile` are repo content. Never
+  apply them to `$HOME`; mise rewrites its lock in place and a second copy
+  diverges. `brew-switch` reads the Brewfile from the source tree.
+  `run_after_mise-lock-link.sh.tmpl` symlinks `~/.config/mise/mise.lock` to the
+  source lock: without it, interactive mise cannot find the `~uv~<hash>`
+  installs of locked pipx tools and reinstalls them on every run.
 - The docs under `docs/package-lists/` explain ownership rules and manual steps.
   The declarations themselves are the package list. Do not copy package names,
   versions or counts into the docs, where they go stale.
+- `mise.lock` covers `linux-x64`, `linux-arm64`, `macos-arm64` and
+  `windows-x64`. `mup` exists twice, in `dot_local/bin/executable_mup.tmpl` and
+  in the PowerShell profile on the `windows` branch; keep their `--platform`
+  lists identical, since `mise lock` prunes any platform a run omits.
 - Native Windows packages belong in `[bootstrap.packages]` in
   `dot_config/mise/conf.d/30-windows.toml`, using mise's `winget:` backend.
 - Native Windows has no interpreter for a bash/sh `run_` script, so chezmoi
@@ -63,19 +71,16 @@
   excludes the shared scripts that assume a POSIX host under its
   `eq .chezmoi.os "windows"` block. Give such a script a `.ps1` counterpart
   rather than removing the exclusion, as `run_onchange_after_mise-install.ps1.tmpl`
-  does for the mise tools install.
-- `mise.lock` covers `linux-x64`, `macos-arm64` and `windows-x64`. `mup` exists
-  twice, in `dot_local/bin/executable_mup.tmpl` and in the PowerShell
-  profile on the `windows` branch; keep their `--platform` lists identical,
-  since `mise lock` prunes any platform a run omits.
+  does for the mise tools install and `run_after_mise-lock-link.ps1.tmpl` does
+  for the lock link. The Windows link is a real symbolic link, which needs
+  Developer Mode; never fall back to a hard link or copy, since mise replaces
+  the lock on every write.
 - The Windows theme switcher is `dot_config/omarchy-windows/theme.ps1`, a port
   of Omarchy's theme commands that reads Omarchy's theme format. Keep its
   colour resolution in step with Omarchy's `omarchy-theme-color`. Pin the
   stock themes with `omarchy.url` in `.chezmoidata/versions.yaml`; never
   let the themes external apply outside Windows, where
   `~/.local/share/omarchy` is Omarchy itself. See docs/windows-themes.md.
-- Doom Emacs is intentionally excluded from native Windows, including its
-  configuration and setup hook. It is not a planned Windows bootstrap feature.
 
 ## Testing
 - `python3 .chezmoitemplates/test_git_rewrite_policy.py` covers the agent git
@@ -84,6 +89,8 @@
   Ubuntu bootstrap hook with a fake mise executable; it makes no system changes.
 - `python3 .chezmoitemplates/test_mise_install.py` renders the mise install hook
   and runs it against a fake release in a temporary home, offline.
+- `python3 .chezmoitemplates/test_mise_untracked.py` renders `mise-untracked` and
+  runs it against a fake mise and lock, offline.
 - For changes that affect installation, run
   `chezmoi apply --dry-run --refresh-externals=never` and verify the rendered
   dotfiles.

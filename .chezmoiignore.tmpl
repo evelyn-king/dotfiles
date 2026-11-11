@@ -11,11 +11,13 @@ LICENSE
 README.md
 .mailmap
 docs/**
-nix
+homebrew
 # mise rewrites its lock in place on every install. Applying a second copy to
 # $HOME gives the two copies a way to diverge and leaves `chezmoi status`
 # permanently dirty, so the source tree keeps the only copy and the locked mise
-# commands point at it with MISE_CONFIG_DIR.
+# commands point at it with MISE_CONFIG_DIR. Interactive mise still needs a lock
+# at ~/.config/mise to find locked pipx installs, so
+# run_after_mise-lock-link.sh links it to the source copy instead.
 .config/mise/mise.lock
 
 {{- if not $ubuntu }}
@@ -25,14 +27,12 @@ nix
 # Ubuntu is a headless deployment target.
 .config/ghostty/**
 .config/zed/**
-.claude/skills/omarchy/**
 {{- end }}
 
 {{- if ne .chezmoi.os "darwin" }}
 .config/aerospace
 .config/agent-cli/config.toml
-Library/LaunchAgents/local.emacs.daemon.plist
-load-emacs-agent.sh
+.local/bin/brew-switch
 {{- end }}
 
 {{- if not $omarchy }}
@@ -46,7 +46,6 @@ install-omarchy-packages.sh
 
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd/**
-enable-emacs-daemon.sh
 {{- end }}
 
 {{- if ne .chezmoi.os "windows" }}
@@ -60,16 +59,15 @@ theme-refresh.ps1
 {{- end }}
 
 {{- if eq .chezmoi.os "windows" }}
-# Doom Emacs is intentionally excluded from native Windows.
-.config/doom/**
-setup-doom-emacs.sh
 # chezmoi cannot execute a bash/sh target on native Windows: there is no
 # associated interpreter, so the script fails to fork/exec outright rather
-# than just misbehaving. mise-install.sh has a PowerShell counterpart,
-# run_onchange_after_mise-install.ps1.tmpl; see AGENTS.md.
+# than just misbehaving. mise-install.sh and mise-lock-link.sh have PowerShell
+# counterparts, run_onchange_after_mise-install.ps1.tmpl and
+# run_after_mise-lock-link.ps1.tmpl; see AGENTS.md.
 00-install-mise.sh
 dotfiles-doctor-reminder.sh
 mise-install.sh
+mise-lock-link.sh
 trust-local-projects-mise.sh
 10-migrate-retired-configs.sh
 zz-install-omarchy-aur-packages.sh

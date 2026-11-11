@@ -134,20 +134,7 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 
-{{ if eq .chezmoi.os "darwin" }}
-# Activate the system explicitly; dotfiles-doctor reports drift on request.
-# The flake path is fixed at apply time so this works from any directory.
-command -v darwin-rebuild >/dev/null 2>&1 && alias nix-switch='sudo darwin-rebuild switch --flake {{ printf "%s/nix#macbook" .chezmoi.sourceDir | quote }}'
-{{ end }}
 command -v bun >/dev/null 2>&1 && alias bunx='bun x'
-
-# Keep `command emacs` available for the real editor binary.
-unalias emacs 2>/dev/null
-if command -v emacsclient >/dev/null 2>&1; then
-  emacs() {
-    "$HOME/.local/bin/emacs-session" open "$@"
-  }
-fi
 
 if command -v eza >/dev/null 2>&1; then
   alias ls='eza -lh --group-directories-first --icons=auto'

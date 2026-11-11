@@ -1,0 +1,50 @@
+# Link ~/.config/mise/mise.lock to the committed lock in the source tree.
+#
+# Native Windows counterpart of run_after_mise-lock-link.sh.tmpl, which chezmoi
+# cannot execute here; see that script for why interactive mise needs the lock.
+#
+# It must be a symbolic link. mise replaces the lock with a fresh file on every
+# write, which would silently split a hard link into two diverging copies.
+# Windows only lets an unelevated user create a symbolic link with Developer
+# Mode on, and only `mklink` honours that in Windows PowerShell 5.1, so without
+# it this warns and leaves the apply to succeed.
+
+$ErrorActionPreference = 'Stop'
+
+$src = [IO.Path]::GetFullPath('{{ joinPath .chezmoi.sourceDir "dot_config/mise/mise.lock" | replace "'" "''" }}')
+$dst = Join-Path $HOME '.config\mise\mise.lock'
+
+if (-not (Test-Path -LiteralPath $src -PathType Leaf)) {
+    exit 0
+}
+
+$existing = Get-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue
+if ($existing -and $existing.LinkType -eq 'SymbolicLink' -and
+    [IO.Path]::GetFullPath(@($existing.Target)[0]) -eq $src) {
+    exit 0
+}
+
+# Create the link beside the target first, so a refusal leaves any existing
+# lock untouched.
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+$pending = "$dst.link-pending"
+Remove-Item -LiteralPath $pending -Force -ErrorAction SilentlyContinue
+cmd.exe /d /c mklink "$pending" "$src" > $null 2>&1
+if ($LASTEXITCODE -ne 0) {
+    [Console]::Error.WriteLine("mise-lock-link: could not link $dst to the source lock. Turn on Developer Mode (Settings > System > For developers) and apply again; until then interactive mise reinstalls locked pipx tools.")
+    exit 0
+}
+
+# A regular file here is a lock mise wrote on its own. Keep it for review
+# instead of replacing it silently.
+if ($existing) {
+    if ($existing.LinkType) {
+        Remove-Item -LiteralPath $dst -Force
+    }
+    else {
+        $backup = "$dst.bak.$(Get-Date -Format yyyyMMddHHmmss)"
+        Move-Item -LiteralPath $dst -Destination $backup
+        [Console]::Error.WriteLine("mise-lock-link: moved existing $dst to $backup")
+    }
+}
+Move-Item -LiteralPath $pending -Destination $dst

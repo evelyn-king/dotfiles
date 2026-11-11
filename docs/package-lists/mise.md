@@ -15,9 +15,17 @@ Most tools carry exact pins. The coding agents, `gh` and `usage` track `latest`
 by design, and Rust tracks the stable release channel. On every supported host,
 [`dot_config/mise/mise.lock`](../../dot_config/mise/mise.lock) resolves the
 declarations to reviewable versions and checksums for `linux-x64`,
-`macos-arm64` and `windows-x64` wherever the backend exposes a fixed artifact.
+`linux-arm64`, `macos-arm64` and `windows-x64` wherever the backend exposes a fixed artifact.
 The Rust entry stays `stable`, and rustup resolves that channel when mise
 installs or updates it.
+
+The lock is never copied into `$HOME`. An apply symlinks
+`~/.config/mise/mise.lock` to the source copy instead, because mise names locked
+pipx installs after their `uv.lock` sidecar. Without that link, interactive
+`mise` cannot find them, reports them missing and reinstalls them each time
+they run. With `lockfile = true`, the link also makes interactive shells resolve
+floating declarations to the locked versions, the same ones the apply hook and
+`mup` install.
 
 The shared `lockfile_platforms` setting limits automatic locking and plain
 `mise lock` to those targets. `mup` also passes explicit platform flags.
@@ -31,13 +39,6 @@ Use `mise token github` to check the selected source with the token masked.
 An existing `MISE_GITHUB_TOKEN`, `GITHUB_API_TOKEN`, or `GITHUB_TOKEN` takes
 precedence over the credential command. Authentication helps with API rate
 limits; connection timeouts may still need separate investigation.
-
-The lock controls the apply hook and `mup` installations. Normal shells read
-the applied declarations without that source-tree lock, so a `latest`
-declaration can select a newer version already installed on the machine. Removing
-a conflicting stock config restores the managed declarations but does not pin
-floating tools to the lock at runtime. Check the effective selection with
-`mise ls --current` and `mise which <command>` after migration.
 
 ## Overlap with Omarchy packages
 
@@ -56,8 +57,8 @@ one with an older wire protocol, and this declaration puts it back. If an
 Omarchy update ever moves the herdr protocol, either bump the pin here in the
 same session or drop the `herdr` line and let the package own it again.
 
-Pixi is managed only by mise on every supported host. Do not add it to pacman or Nix
-package lists. `~/.pixi/bin` stays on PATH for tools installed through Pixi
+Pixi is managed only by mise on every supported host. Do not add it to pacman or
+Homebrew package lists. `~/.pixi/bin` stays on PATH for tools installed through Pixi
 itself.
 
 ## Conflicting mise configs
@@ -70,7 +71,8 @@ captured during the Omarchy VM cold-start review.
 If it warns, inspect the preserved file and move any declarations or settings
 you still want into `10-dotfiles.toml`, then remove the conflicting file. A
 different stock release still needs review; the migration never deletes a file
-based on its location alone.
+based on its location alone. Check the effective selection afterwards with
+`mise ls --current` and `mise which <command>`.
 
 ## Installation and updates
 
@@ -86,14 +88,15 @@ those dependencies before their consumers, including on a fresh host with no
 system copies. The terminal tool declarations also replace explicit native
 package declarations. Existing Omarchy copies may remain as distribution
 packages; mise's PATH takes precedence. On macOS, apply the tool installation
-before activating the Nix generation that removes the old native declarations.
+before a `brew-switch` that removes the old native declarations.
 
 After editing a declaration, refresh the lock without bumping unrelated tools:
 
 ```bash
+MISE_SYSTEM_CONFIG_DIR="$(mktemp -d)" \
 MISE_CONFIG_DIR="$(chezmoi source-path)/dot_config/mise" \
-  mise --cd / lock --global --platform linux-x64 --platform macos-arm64 \
-    --platform windows-x64
+  mise --cd / lock --global --platform linux-x64 --platform linux-arm64 \
+    --platform macos-arm64 --platform windows-x64
 chezmoi apply
 ```
 
@@ -101,7 +104,8 @@ The install hook and `mup` use `/` as the working directory so a project's local
 mise config cannot add tools or change the versions selected for this operation.
 
 Run `mup` to update the floating tools. It resolves every declared tool for
-`linux-x64`, `macos-arm64` and `windows-x64` no matter which machine runs it,
+`linux-x64`, `linux-arm64`, `macos-arm64` and `windows-x64` no matter which
+machine runs it,
 then installs what the lock holds for that machine. Refreshing the lock is
 deliberately not a per-machine job. `mise lock` prunes the entries a run does
 not resolve, so a host-scoped refresh drops the other platforms' artifacts for
@@ -135,13 +139,15 @@ Run `dotfiles-doctor` to report duplicate manual installs. On Omarchy it ignores
 audited stock launchers only when their location and complete contents match. Modified launchers still produce a
 warning. The managed mise shims precede the stock launchers on PATH.
 
-The doctor also reports installed versions that mise considers prunable, excluding
-every version retained by the source-tree lock. Review those entries and use
-`mise uninstall <tool>@<version>` for each version you choose to remove.
-Avoid blanket `mise prune --tools` cleanup: normal global config can mark a
-locked version as unused when a floating declaration selects a newer installed
-version. The next apply that runs the install hook would install the locked
-version again. The drift report changes nothing.
+The doctor also reports untracked installs: versions that mise considers
+prunable, excluding every version retained by the source-tree lock. It gets
+them from `mise-untracked`, which prints one `<tool>@<version>` per line and
+changes nothing by default. Review the list, then run `mise-untracked --remove`
+to uninstall all of it after a confirmation prompt (`--yes` skips the prompt and
+is required without a terminal), or use `mise uninstall <tool>@<version>` for
+only the versions you choose.
+Prefer it to `mise prune --tools`, because it also keeps every version the
+source lock retains. The drift report changes nothing.
 
 mise hides releases younger than a day, so a compromised publish has time to be
 pulled before it lands here. The coding agents ship several times a day, which

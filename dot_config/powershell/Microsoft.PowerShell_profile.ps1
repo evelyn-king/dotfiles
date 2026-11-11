@@ -80,14 +80,23 @@ if ((Test-DotfilesCommand mise) -and (Test-DotfilesCommand chezmoi)) {
         if ($LASTEXITCODE -ne 0 -or -not $sourceDir) { return }
 
         $previous = $env:MISE_CONFIG_DIR
+        $previousSystem = $env:MISE_SYSTEM_CONFIG_DIR
+        # Like the POSIX mup, the lock run sees only this repo's declarations,
+        # never a machine-wide mise config.
+        $emptySystem = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
+        New-Item -ItemType Directory -Path $emptySystem | Out-Null
         $env:MISE_CONFIG_DIR = Join-Path $sourceDir 'dot_config/mise'
         try {
-            mise --cd / lock --global --platform linux-x64 --platform macos-arm64 --platform windows-x64 --bump
+            $env:MISE_SYSTEM_CONFIG_DIR = $emptySystem
+            mise --cd / lock --global --platform linux-x64 --platform linux-arm64 --platform macos-arm64 --platform windows-x64 --bump
             if ($LASTEXITCODE -ne 0) { return }
+            $env:MISE_SYSTEM_CONFIG_DIR = $previousSystem
             mise --cd / bootstrap --only tools --locked
         }
         finally {
             $env:MISE_CONFIG_DIR = $previous
+            $env:MISE_SYSTEM_CONFIG_DIR = $previousSystem
+            Remove-Item -LiteralPath $emptySystem -Force -ErrorAction SilentlyContinue
         }
     }
 }

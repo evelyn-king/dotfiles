@@ -7,6 +7,7 @@
 mise:
   version: "2026.9.12"
   sha256:
+    linux-arm64: e4a0921da0a76ce4666832d5b57b6f0eb9f22d149ba92845ebae4c38638c6775
     linux-x64: b4058dece685259910d3aba5782445996eea79dbdb3cf952a6eb81aadf0373ff
     macos-arm64: 0f1c7f3e74d8c9ae82976e6990058f2bc68821acc6b4c37a68c206c836692419
 
@@ -14,10 +15,6 @@ mise:
 # (docs/windows-themes.md). Bump the commit to pick up new themes.
 omarchy:
   url: https://github.com/basecamp/omarchy/archive/c5b4db77d68e7fbce5cf11120712ea322557e967.tar.gz
-
-doom:
-  repo: https://github.com/doomemacs/core.git
-  rev: 01d68aaf6bd7db073365385cd82e1ad7e815295c
 
 plugins:
   vim:

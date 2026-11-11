@@ -3,8 +3,8 @@
 # .chezmoidata/packages.yaml. "latest" accepts an installed package; winget
 # and each app's own updater own upgrades from there.
 #
-# Skipped with no native Windows equivalent: aspell/aspell-en, dropbox-cli,
-# keychain, pinentry (bundled with Gpg4win), zsh, emacs-wayland, ghostty.
+# Skipped with no native Windows equivalent: dropbox-cli, keychain, pinentry
+# (bundled with Gpg4win), zsh, ghostty.
 # Deliberately omitted on Windows: vim.
 
 [bootstrap.packages]
@@ -39,4 +39,5 @@
 "winget:ZedIndustries.Zed" = "latest"
 "winget:ajeetdsouza.zoxide" = "latest"
 "winget:Proton.ProtonMail" = "latest"
+"winget:Proton.ProtonMailBridge" = "latest"
 "winget:SlackTechnologies.Slack" = "latest"

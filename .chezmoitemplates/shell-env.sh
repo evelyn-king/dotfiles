@@ -78,10 +78,8 @@ fi
 unset -f __locale_is_available
 export LANG
 
-# Emacs on macOS starts its daemon in the per-user Darwin temp directory.
-# emacsclient searches under TMPDIR, so a generic /tmp value makes the two
-# processes disagree about the server socket. Preserve deliberate custom paths,
-# but replace generic or missing values with the native per-user directory.
+# On macOS, replace a generic or missing TMPDIR with the native per-user
+# directory, preserving deliberate custom paths.
 {{ if eq .chezmoi.os "darwin" }}
 case "${TMPDIR:-}" in
 "" | /tmp | /tmp/ | /private/tmp | /private/tmp/)
@@ -149,7 +147,7 @@ unset __dir
 #
 # zsh reads ~/.zshenv for every invocation, and sshd makes remote bash commands
 # read ~/.bashrc. Without this block those commands inherit whatever bare PATH
-# their parent handed over: no ~/.local/bin, no nix profiles, no ~/.cargo/bin.
+# their parent handed over: no ~/.local/bin, no Homebrew, no ~/.cargo/bin.
 # That is what made
 # `ssh host jupyter-remote-lab` fail with "command not found" while the same
 # command worked interactively. Cron, launchd, systemd units and directly
