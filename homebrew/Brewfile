@@ -14,6 +14,7 @@
 # itself: run_before_00-install-mise installs the pinned release.
 
 tap "nikitabobko/tap"
+tap "anomalyco/tap"
 
 # --- shell and terminal -----------------------------------------------------
 brew "atuin"
@@ -145,6 +146,7 @@ cask "obsidian"
 cask "raindropio", greedy: true
 cask "todoist-app"
 cask "zotero"
+cask "anomalyco/tap/hex", trusted: true
 
 # --- communication ---
 cask "discord"
