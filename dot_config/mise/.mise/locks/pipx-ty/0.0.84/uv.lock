@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.8"
 
 [options]
-exclude-newer = "2026-11-21T10:41:35.073339Z"
+exclude-newer = "2026-11-25T19:48:21.703255Z"
 
 [[package]]
 name = "mise-pypi-tool-environment"
