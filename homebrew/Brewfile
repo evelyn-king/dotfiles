@@ -70,6 +70,7 @@ brew "portaudio"
 brew "sccache"
 brew "shellcheck"
 brew "sqlite"
+brew "zstd"
 
 # --- documents, data and ML -------------------------------------------------
 brew "llama.cpp"

@@ -37,6 +37,7 @@ omarchyPackages:
     - zed
     - zoxide
     - zsh
+    - zstd
   aur:
     - proton-mail-bin
     - slack-desktop
