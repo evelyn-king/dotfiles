@@ -211,32 +211,32 @@ checksum = "sha256:5fecb9af0f178331b2333c167e57a2676ac286029fb16e328aef911f9d2df
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-586.0.0-windows-x86_64-bundled-python.zip"
 
 [[tools.gh]]
-version = "2.105.0"
+version = "2.106.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
 [tools.gh."platforms.linux-arm64"]
-checksum = "sha256:b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188590"
+checksum = "sha256:5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"
+url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/793444867"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188566"
+checksum = "sha256:a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033"
+url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/793444853"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:2a5d03103ae444927383b93d9ffd65579a26e2eb900ce1cf11f55258d5319ded"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188673"
+checksum = "sha256:22b2b723dfbc69b6022b1b08604ff51c0db5aa8b6774b4ced1a47b8413a995d6"
+url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/793444946"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64"]
-checksum = "sha256:8813a72c899900afaa10e3fec8fbc64b908c89dbfe837e95ed2fa500fc140627"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188741"
+checksum = "sha256:d406f442ca0baa3d3e9c695e9cded1aa48e67dad3294b8947e5ab84f980b4844"
+url = "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/793445150"
 provenance = "github-attestations"
 
 [[tools.go]]
@@ -397,59 +397,59 @@ url = "https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-
 url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/758001732"
 
 [[tools.pi]]
-version = "1.6.1"
+version = "1.7.0"
 backend = "aqua:earendil-works/pi"
 specifiers = ["latest"]
 
 [tools.pi."platforms.linux-arm64"]
-checksum = "sha256:afde641d6c5904d26960ddb4223bf563b0860cf1a0ebc443b85deff67d048753"
-url = "https://github.com/earendil-works/pi/releases/download/v1.6.1/pi-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/791633931"
+checksum = "sha256:cd209cfc90fb94fb4b00ccd785a8d64a4a154f924e52f88febeb6cf36d5c9a24"
+url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243842"
 
 [tools.pi."platforms.linux-x64"]
-checksum = "sha256:3c7f00715eb512e165c0da8cad314d73c83b54d5bf7748be4adc618fc8357b68"
-url = "https://github.com/earendil-works/pi/releases/download/v1.6.1/pi-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/791633919"
+checksum = "sha256:42f7ed67e83f727fe51dd2746d50dc45c7d1784159a9518296a282402ac68f4a"
+url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243839"
 
 [tools.pi."platforms.macos-arm64"]
-checksum = "sha256:d8fd8e24c2a5054ae383d83b26f6eb6f950edf613917e434a52394f44cd4d933"
-url = "https://github.com/earendil-works/pi/releases/download/v1.6.1/pi-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/791633927"
+checksum = "sha256:ff95a9ae160a55bb0417b35031a86c3fa52b39216999fba540b53568f2efc6eb"
+url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243847"
 
 [tools.pi."platforms.windows-x64"]
-checksum = "sha256:dbb007c8c50782de1642382fed777c60252aab080f36eef7823324c574c1f3e4"
-url = "https://github.com/earendil-works/pi/releases/download/v1.6.1/pi-windows-x64.zip"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/791634073"
+checksum = "sha256:e98bb945fb7f6917a4bea1956759ce9faf07cf6bdd8c42bfef521eccf2276a17"
+url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-windows-x64.zip"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243908"
 
 [[tools."pipx:black"]]
 version = "26.5.1"
 backend = "pipx:black"
 specifiers = ["26.5.1"]
-uv = { path = ".mise/locks/pipx-black/26.5.1", digest = "sha256:7c94ad4969fd3425ff73be8807961ab80a024e3e019638eae396976f3cca972c" }
+uv = { path = ".mise/locks/pipx-black/26.5.1", digest = "sha256:21004b0a482a062258242536f9ea69943569668365a05a47bc59ecda32b01458" }
 
 [[tools."pipx:conda-lock"]]
 version = "4.0.2"
 backend = "pipx:conda-lock"
 specifiers = ["4.0.2"]
-uv = { path = ".mise/locks/pipx-conda-lock/4.0.2", digest = "sha256:071bfedb592734be37a0a5f848ac8efd37a591cf4554dbf631aa749cad810cfc" }
+uv = { path = ".mise/locks/pipx-conda-lock/4.0.2", digest = "sha256:ec77c730685efa69506699161888d3d79f4820b49fddcd7d5f78a0e8f3f5ab62" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
 backend = "pipx:conda-package-handling"
 specifiers = ["2.6.0"]
-uv = { path = ".mise/locks/pipx-conda-package-handling/2.6.0", digest = "sha256:f031da1ef624031df508a674a3107f20686870eb6a3ab580fa5c7569487d0e6f" }
+uv = { path = ".mise/locks/pipx-conda-package-handling/2.6.0", digest = "sha256:023aaa4039a4449eec74c5654d5856893999717814e070a62710b6a7148d9eca" }
 
 [[tools."pipx:mypy"]]
 version = "2.3.1"
 backend = "pipx:mypy"
 specifiers = ["2.3.1"]
-uv = { path = ".mise/locks/pipx-mypy/2.3.1", digest = "sha256:341e30cc03e8c7bbc273bbd795725bcc285511d8255d625bd75d333c9c8fcf42" }
+uv = { path = ".mise/locks/pipx-mypy/2.3.1", digest = "sha256:71d9066551635451cf25b66bff8ea3461aa4f76670b6646dc990df6fecdf303e" }
 
 [[tools."pipx:pre-commit"]]
 version = "4.6.2"
 backend = "pipx:pre-commit"
 specifiers = ["4.6.2"]
-uv = { path = ".mise/locks/pipx-pre-commit/4.6.2~2899f560", digest = "sha256:245f1f929ffb76d615f53dbc30656204cc3c082b164e108132c1d3ae5641a98f" }
+uv = { path = ".mise/locks/pipx-pre-commit/4.6.2~2899f560", digest = "sha256:0ae6833782c7ed87799178c5d2d3f04b2fc9dab2f0d91e16c25b68ea13302758" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
@@ -458,19 +458,19 @@ with = '["pre-commit-uv"]'
 version = "0.16.6"
 backend = "pipx:ruff"
 specifiers = ["0.16.6"]
-uv = { path = ".mise/locks/pipx-ruff/0.16.6", digest = "sha256:822030517e581eafb8256e121e90b460805ddc1b3bfc0828d781eb948b678fb7" }
+uv = { path = ".mise/locks/pipx-ruff/0.16.6", digest = "sha256:9da299c457700f2f63adaad50797295deebb71f135bfae8422a181a38e99c474" }
 
 [[tools."pipx:ty"]]
 version = "0.0.84"
 backend = "pipx:ty"
 specifiers = ["0.0.84"]
-uv = { path = ".mise/locks/pipx-ty/0.0.84", digest = "sha256:0d02bdce2b86979b8107c6962a18375835be62a242f542dc466f2598db14d56b" }
+uv = { path = ".mise/locks/pipx-ty/0.0.84", digest = "sha256:b09a39726b91eb5e0ee6b9b9c5577d4918d0a04c88f7aa24d649d917fa3cd6d2" }
 
 [[tools."pipx:unidep"]]
 version = "3.4.2"
 backend = "pipx:unidep"
 specifiers = ["3.4.2"]
-uv = { path = ".mise/locks/pipx-unidep/3.4.2", digest = "sha256:cf4cd1b94f296300003e1f2b0f4bd41f6dd183a59a0b28ebae19e9c5e7364a53" }
+uv = { path = ".mise/locks/pipx-unidep/3.4.2", digest = "sha256:b630248e75eea2810de2195243528a31d94d9a494fd9654771acfee8ce781598" }
 
 [[tools.pixi]]
 version = "0.79.0"

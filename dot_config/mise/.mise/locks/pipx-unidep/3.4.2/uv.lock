@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-25T19:48:21.703255Z"
+exclude-newer = "2026-11-26T19:25:04.063843Z"
 
 [[package]]
 name = "mise-pypi-tool-environment"
