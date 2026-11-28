@@ -155,6 +155,9 @@ cask "proton-mail"
 cask "signal"
 cask "zoom"
 
+# --- games ---
+cask "steam"
+
 # --- office and documents ---
 cask "basictex"
 cask "microsoft-excel"
