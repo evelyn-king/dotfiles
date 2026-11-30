@@ -57,6 +57,15 @@ one with an older wire protocol, and this declaration puts it back. If an
 Omarchy update ever moves the herdr protocol, either bump the pin here in the
 same session or drop the `herdr` line and let the package own it again.
 
+The 1Password CLI goes the other way. On Omarchy the `1password-cli` package
+owns `op`, because the 1Password desktop app unlocks the CLI only when the
+binary carries the setgid `onepassword-cli` group, which the package sets and a
+mise install cannot. Its declaration therefore sits alone in
+`conf.d/16-1password-cli.toml`. `.chezmoiignore` keeps that file out of
+`~/.config/mise` on Omarchy, and the install hook, which reads the source tree,
+sets `MISE_DISABLE_TOOLS` there and removes any mise copy left from before.
+macOS and Ubuntu keep the mise `op`, and the lock still covers every platform.
+
 Pixi is managed only by mise on every supported host. Do not add it to pacman or
 Homebrew package lists. `~/.pixi/bin` stays on PATH for tools installed through Pixi
 itself.

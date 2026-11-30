@@ -48,3 +48,8 @@ install-omarchy-packages.sh
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd/**
 {{- end }}
+
+{{- if $omarchy }}
+# Omarchy's 1password-cli package owns `op` there; see the file itself.
+.config/mise/conf.d/16-1password-cli.toml
+{{- end }}

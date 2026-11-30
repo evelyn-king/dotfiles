@@ -5,6 +5,8 @@
 # Re-runs whenever those files or the lock change. Refresh the shared lock after
 # editing a tool declaration, then apply.
 
+{{- $omarchy := includeTemplate "omarchy-detect.tmpl" . }}
+
 {{ template "mise-config-hashes.tmpl" . }}
 # lock hash: {{ include "dot_config/mise/mise.lock" | sha256sum }}
 # mise version: {{ .mise.version }}
@@ -18,9 +20,15 @@ mise="$HOME/.local/bin/mise"
 [ -x "$mise" ] || exit 0
 
 # Read the managed tool declarations and the committed lock from the source
-# tree. Every declared tool is installed on all supported hosts.
+# tree. Every declared tool is installed on all supported hosts, except the
+# 1Password CLI on Omarchy, where its system package owns `op`. Its setgid
+# binary is the one the 1Password desktop app unlocks, and a mise copy would
+# shadow it on PATH. dot_config/mise/conf.d/16-1password-cli.toml explains it.
 MISE_CONFIG_DIR={{ printf "%s/dot_config/mise" .chezmoi.sourceDir | quote }}
 export MISE_CONFIG_DIR
+{{- if $omarchy }}
+export MISE_DISABLE_TOOLS=aqua:1password/cli
+{{- end }}
 
 # The lockfile is repo content and is never applied to $HOME, so the locked
 # install reads it from the source tree, which is also what `mup` does.
@@ -28,3 +36,11 @@ export MISE_CONFIG_DIR
 # Use only the tools phase: chezmoi owns files and shell activation, and the
 # Ubuntu before-hook has already restored apt packages.
 "$mise" --cd / bootstrap --only tools --locked
+{{- if $omarchy }}
+
+# Remove a mise copy installed before Omarchy took over `op`. --dry-run-code
+# exits nonzero only when there is something to remove.
+if ! "$mise" --cd / uninstall --all --dry-run-code aqua:1password/cli >/dev/null 2>&1; then
+  "$mise" --cd / uninstall --all aqua:1password/cli
+fi
+{{- end }}

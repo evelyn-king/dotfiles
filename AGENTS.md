@@ -40,7 +40,10 @@
   in `homebrew/Brewfile`. Ubuntu native packages belong in `[bootstrap.packages]`
   in `dot_config/mise/conf.d/20-ubuntu.toml`. Do not declare the same tool in
   mise's `[tools]` and a system package list. Native Python remains an OS
-  dependency; mise owns the development interpreter.
+  dependency; mise owns the development interpreter. The 1Password CLI is
+  split by host instead: Omarchy's `1password-cli` package owns `op` there, so
+  `conf.d/16-1password-cli.toml` is ignored on Omarchy and the mise install
+  hook disables and removes it; mise owns `op` everywhere else.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
   `~/.local/bin` on every host. Other hooks call `$HOME/.local/bin/mise` by path.
@@ -74,6 +77,9 @@
   and runs it against a fake release in a temporary home, offline.
 - `python3 .chezmoitemplates/test_mise_untracked.py` renders `mise-untracked` and
   runs it against a fake mise and lock, offline.
+- `python3 .chezmoitemplates/test_omarchy_services.py` renders the Omarchy
+  service hook and runs it against fake `omarchy`, `tailscale` and system
+  commands; it makes no system changes.
 - For changes that affect installation, run
   `chezmoi apply --dry-run --refresh-externals=never` and verify the rendered
   dotfiles.

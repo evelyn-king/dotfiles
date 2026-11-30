@@ -2,6 +2,8 @@
 # additive: it restores missing entries but never removes unlisted packages.
 omarchyPackages:
   pacman:
+    - 1password
+    - 1password-cli
     - atuin
     - aws-cli-v2
     - bitwarden

@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+
+# Set up Tailscale, Dropbox and 1Password with Omarchy's own service
+# installers, the scripts its Install > Service menu runs. Installing the
+# packages alone leaves out what those scripts add: Dropbox's tray and Nautilus
+# dependencies, a Dropbox daemon started inside the desktop session through
+# uwsm-app, the tailscaled unit, the tailnet login, operator access for the
+# local user, Taildrop receive, both bar plugins, and 1Password's Chromium
+# extension policy. Calling the installers, rather than copying their steps,
+# keeps this in step with Omarchy. Bitwarden has no installer: its menu entry
+# only installs the packages that .chezmoidata/packages.yaml already lists.
+#
+# Each installer runs only while its setup is incomplete, so a configured host
+# does nothing here. The Tailscale installer waits for a browser login and all
+# of them use sudo, so they run only from an interactive apply inside the
+# desktop session. Any other apply names what is missing and exits 0, so a
+# headless or SSH apply never blocks. Sorted after the AUR hook, so it runs
+# last.
+
+# setup() calls the *_gap functions through a variable.
+# shellcheck disable=SC2329
+
+{{- $omarchy := includeTemplate "omarchy-detect.tmpl" . }}
+
+set -euo pipefail
+
+{{ if $omarchy -}}
+if ! command -v omarchy >/dev/null 2>&1; then
+  echo "omarchy CLI not found; skipping Omarchy service setup." >&2
+  exit 0
+fi
+
+user=${USER:-$(id -un)}
+
+plugin_enabled() {
+  omarchy plugin list --json 2>/dev/null |
+    jq -e --arg id "$1" 'any(.[]; .id == $id and .enabled)' >/dev/null 2>&1
+}
+
+# Print the packages that are not installed and succeed, or fail when all are.
+missing_packages() {
+  local missing
+  missing=$(pacman -T "$@" 2>/dev/null || true)
+  [[ -n $missing ]] || return 1
+  echo "missing packages: ${missing//$'\n'/ }"
+}
+
+# Each *_gap function prints the first missing piece and succeeds, or prints
+# nothing and fails when the setup is complete.
+
+tailscale_gap() {
+  local state operator
+  if ! command -v tailscale >/dev/null 2>&1; then
+    echo "tailscale is not installed"
+    return 0
+  fi
+  if ! systemctl is-enabled --quiet tailscaled.service 2>/dev/null; then
+    echo "tailscaled.service is not enabled"
+    return 0
+  fi
+  # Stopped means logged in but `tailscale down`; that is the user's choice,
+  # not a gap. NeedsLogin, NoState and an unreachable daemon are gaps.
+  state=$(tailscale status --json 2>/dev/null | jq -r '.BackendState // empty' 2>/dev/null || true)
+  case $state in
+    Running | Starting | Stopped) ;;
+    *)
+      echo "not logged in to a tailnet"
+      return 0
+      ;;
+  esac
+  operator=$(tailscale debug prefs 2>/dev/null | jq -r '.OperatorUser // empty' 2>/dev/null || true)
+  if [[ $operator != "$user" ]]; then
+    echo "$user is not the Tailscale operator"
+    return 0
+  fi
+  if ! systemctl --user is-enabled --quiet omarchy-tailscale-receive.service 2>/dev/null; then
+    echo "Taildrop receive is not enabled"
+    return 0
+  fi
+  if ! plugin_enabled omarchy.tailscale; then
+    echo "the Tailscale bar plugin is not enabled"
+    return 0
+  fi
+  return 1
+}
+
+# Pass "installed" to skip the running check. The installer starts Dropbox in
+# the background, so the process may not exist yet when the installer returns.
+# Omarchy's own `omarchy installed service dropbox` is not used: it treats
+# `dropbox-cli running` as exit 0 when running, but that command exits 1 when
+# Dropbox runs and 0 when it does not, so the check passes either way.
+dropbox_gap() {
+  missing_packages dropbox dropbox-cli libappindicator python-gpgme nautilus-dropbox && return 0
+  if ! plugin_enabled omarchy.dropbox; then
+    echo "the Dropbox bar plugin is not enabled"
+    return 0
+  fi
+  if [[ ${1:-} != installed ]] && ! pgrep -x dropbox >/dev/null 2>&1; then
+    echo "Dropbox is not running"
+    return 0
+  fi
+  return 1
+}
+
+# The installer writes the extension policy only when Chromium is installed.
+onepassword_gap() {
+  missing_packages 1password 1password-cli && return 0
+  if command -v chromium >/dev/null 2>&1 &&
+    [[ ! -f /usr/share/chromium/extensions/aeblfdkhhhdcdjpifhhbdiojplfjncoa.json ]]; then
+    echo "the 1Password Chromium extension policy is missing"
+    return 0
+  fi
+  return 1
+}
+
+interactive_desktop() {
+  [[ -t 0 && -n ${WAYLAND_DISPLAY:-} ]]
+}
+
+status=0
+
+setup() {
+  local name=$1 service=$2 gap_fn=$3 gap
+  gap=$("$gap_fn") || return 0
+  if ! interactive_desktop; then
+    echo "omarchy services: $name setup incomplete ($gap). Rerun chezmoi apply from a terminal in the desktop session, or run: omarchy install service $service" >&2
+    return 0
+  fi
+  echo "omarchy services: $name setup incomplete ($gap); running Omarchy's installer." >&2
+  if ! omarchy install service "$service"; then
+    echo "omarchy services: omarchy install service $service failed." >&2
+    status=1
+    return 0
+  fi
+  # Omarchy's installers do not stop at a failed step, so a zero exit does not
+  # prove the setup finished.
+  if gap=$("$gap_fn" installed); then
+    echo "omarchy services: $name setup still incomplete after the installer ($gap)." >&2
+    status=1
+  fi
+}
+
+setup Tailscale tailscale tailscale_gap
+setup Dropbox dropbox dropbox_gap
+setup 1Password 1password onepassword_gap
+
+exit "$status"
+{{- else }}
+exit 0
+{{- end }}
