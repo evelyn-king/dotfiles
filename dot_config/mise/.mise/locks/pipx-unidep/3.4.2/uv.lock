@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.9"
 resolution-markers = [
     "python_full_version >= '3.10'",
@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-29T03:26:28.580224802Z"
+exclude-newer = "2026-11-30T01:44:20.63510355Z"
 
 [[package]]
 name = "mise-pypi-tool-environment"
