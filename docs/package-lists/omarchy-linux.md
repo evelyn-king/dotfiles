@@ -154,6 +154,18 @@ op whoami
 Bitwarden has no service installer. Omarchy's menu entry only installs and
 opens the packages the manifest already lists.
 
+The same hook keeps Superwhisper as the dictation backend and Voxtype off the
+host. When Superwhisper is missing or is not the default backend, it runs
+`omarchy install dictation superwhisper --background`, which installs the
+package, sets a `Ctrl+Alt+Space` toggle shortcut and makes it the default. When
+Voxtype is installed, it then runs `omarchy remove dictation voxtype`. Verify
+the result with:
+
+```bash
+omarchy default dictation # superwhisper
+pacman -Qq voxtype-bin    # package not found
+```
+
 The shared manifest does not manage Ollama. Its CPU, NVIDIA, AMD and Vulkan
 packages are per-machine choices, and most hosts do not need one. On a host that
 does, choose the package and model locally, then verify the service:

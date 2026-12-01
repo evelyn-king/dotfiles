@@ -61,6 +61,21 @@ case "$1 $2" in
         ;;
     esac
     ;;
+  "default dictation") cat "$STATE/dictation" 2>/dev/null ;;
+  "install dictation")
+    echo dictation >> "$CALL_LOG"
+    [ -z "${FAIL_INSTALL:-}" ] || exit 1
+    [ -z "${PARTIAL_INSTALL:-}" ] || exit 0
+    [ "$3 $4" = "superwhisper --background" ] || exit 99
+    grep -vx superwhisper-bin "$STATE/pkgs-missing" > "$STATE/pkgs-left" 2>/dev/null || true
+    cat "$STATE/pkgs-left" > "$STATE/pkgs-missing" 2>/dev/null || true
+    echo superwhisper > "$STATE/dictation"
+    ;;
+  "remove dictation")
+    echo remove-dictation >> "$CALL_LOG"
+    [ "$3" = voxtype ] || exit 99
+    rm -f "$STATE/voxtype-installed"
+    ;;
   *) echo "unexpected omarchy call: $*" >&2; exit 99 ;;
 esac
 """,
@@ -79,6 +94,7 @@ case " $* " in
 esac
 """,
     "pacman": """#!/bin/bash
+if [ "$1 $2" = "-Qq voxtype-bin" ]; then [ -e "$STATE/voxtype-installed" ]; exit; fi
 [ "$1" = -T ] || exit 99
 shift
 status=0
@@ -143,6 +159,8 @@ class OmarchyServicesTests(unittest.TestCase):
         for flag in ("ts-enabled", "ts-receive", "plugin-omarchy.tailscale",
                      "plugin-omarchy.dropbox", "dropbox-running"):
             (self.state / flag).touch()
+        (self.state / "dictation").write_text("superwhisper\n")
+        (self.state / "voxtype-installed").unlink(missing_ok=True)
         (self.state / "ts-state").write_text("Running\n")
         (self.state / "ts-operator").write_text(f"{USER}\n")
         (self.state / "pkgs-missing").unlink(missing_ok=True)
@@ -262,6 +280,38 @@ class OmarchyServicesTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertEqual(calls, ["1password"])
 
+    def test_each_dictation_gap_switches_to_superwhisper(self):
+        gaps = {
+            "missing packages: superwhisper-bin":
+                lambda: (self.state / "pkgs-missing").write_text(
+                    "superwhisper-bin\n"),
+            "the dictation backend is voxtype, not superwhisper":
+                lambda: (self.state / "dictation").write_text("voxtype\n"),
+            "the dictation backend is unset":
+                lambda: (self.state / "dictation").unlink(),
+            "Voxtype is installed":
+                lambda: (self.state / "voxtype-installed").touch(),
+        }
+        for message, breaks in gaps.items():
+            with self.subTest(message):
+                self.complete()
+                self.log.unlink(missing_ok=True)
+                breaks()
+                result, calls = self.run_hook()
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(message, result.stderr)
+                expected = ["dictation"]
+                if message == "Voxtype is installed":
+                    expected.append("remove-dictation")
+                self.assertEqual(calls, expected)
+
+    def test_voxtype_is_removed_after_the_switch(self):
+        (self.state / "dictation").write_text("voxtype\n")
+        (self.state / "voxtype-installed").touch()
+        result, calls = self.run_hook()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls, ["dictation", "remove-dictation"])
+
     def test_extension_policy_is_not_needed_without_chromium(self):
         (self.extensions / EXTENSION).unlink()
         self.chromium(False)
@@ -274,10 +324,11 @@ class OmarchyServicesTests(unittest.TestCase):
             flag.unlink()
         (self.extensions / EXTENSION).unlink()
         (self.state / "pkgs-missing").write_text(
-            "nautilus-dropbox\n1password\n1password-cli\n")
+            "nautilus-dropbox\n1password\n1password-cli\nsuperwhisper-bin\n")
         result, calls = self.run_hook()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls, ["tailscale", "dropbox", "1password"])
+        self.assertEqual(calls,
+                         ["tailscale", "dropbox", "1password", "dictation"])
         self.assertTrue((self.extensions / EXTENSION).exists())
 
     def test_non_interactive_apply_reports_without_installing(self):
