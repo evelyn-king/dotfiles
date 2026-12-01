@@ -8,15 +8,19 @@ backend = "aqua:1password/cli"
 specifiers = ["2.42.0"]
 
 [tools."aqua:1password/cli"."platforms.linux-arm64"]
+checksum = "sha256:e56c379fabafb393ce699258e484694abe464870fb41f35ce1b5c3f17868ba61"
 url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_arm64_v2.42.0.zip"
 
 [tools."aqua:1password/cli"."platforms.linux-x64"]
+checksum = "sha256:261fe3844a43e7e83a3d85e8a9f36411729436a1d3add1dc7dd46cbbceebe9e5"
 url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"
 
 [tools."aqua:1password/cli"."platforms.macos-arm64"]
+checksum = "sha256:216e86c6db491c752ccb7819b3b1851cc8456ea015a1f7c8a58dd103ef0a474e"
 url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_darwin_arm64_v2.42.0.zip"
 
 [tools."aqua:1password/cli"."platforms.windows-x64"]
+checksum = "sha256:8c457a0dc852c15beb35af77717ed32294345a300e15c444ed42c79ebc4330e9"
 url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_windows_amd64_v2.42.0.zip"
 
 [[tools.ast-grep]]
@@ -191,15 +195,19 @@ backend = "vfox:mise-plugins/vfox-gcloud"
 specifiers = ["594.0.1"]
 
 [tools.gcloud."platforms.linux-arm64"]
+checksum = "sha256:5431df9d2ba9be5917ee7a1ff6d7c7d2720dfc82690b3f8de4bfacdad093d792"
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-x64"]
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
+checksum = "sha256:59946bbb55612b3c77f1facabda2173fcd7b48fe9131e8a111a77702215e8fc2"
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-arm.tar.gz"
 
 [tools.gcloud."platforms.windows-x64"]
+checksum = "sha256:9612ee5a32a13e917fda84a0dce8028264c3fec1e8ca2738d1d43c312c675332"
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-windows-x86_64-bundled-python.zip"
 
 [[tools.gh]]
@@ -364,29 +372,25 @@ backend = "npm:tree-sitter-cli"
 specifiers = ["0.27.2"]
 
 [[tools.opencode]]
-version = "1.19.6"
+version = "2.4.3"
 backend = "aqua:anomalyco/opencode"
 specifiers = ["latest"]
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:5b68c1f4c5e75b4134e664cc8f36d634d64208d4fcfe5bcf3b48bab699c2dbac"
-url = "https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/757980758"
+checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:47734e08968b30cc22a0bffb6d9feeed76ad4aa743213a12122040392d09a057"
-url = "https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/757980715"
+checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "sha256:c0be3f34dde2fdcb31b25120f303c6ed5b69b828f16e5e0fbecff21a882adda1"
-url = "https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-darwin-arm64.zip"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/758015643"
+checksum = "sha256:81a7abcf4587e2d48ff814206a41ae9ff3937efec155eb4e74d4ba034e678233"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-arm64.zip"
 
 [tools.opencode."platforms.windows-x64"]
-checksum = "sha256:fa31c9ec0bac7611ab12699ef8e2fc4c173fb95ac977b09b189b255b8f559bcc"
-url = "https://github.com/anomalyco/opencode/releases/download/v1.19.6/opencode-windows-x64.zip"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/758001732"
+checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
 
 [[tools.pi]]
 version = "1.7.0"
@@ -417,31 +421,31 @@ url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243
 version = "26.10.1"
 backend = "pipx:black"
 specifiers = ["26.10.1"]
-uv = { path = ".mise/locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
+uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
 
 [[tools."pipx:conda-lock"]]
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = ".mise/locks/pipx-conda-lock/4.1.0", digest = "sha256:4d13c85f4536b76d5a6ff78afb8909ccbe31e9810bf27f175b546bcaab0f8b82" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:4d13c85f4536b76d5a6ff78afb8909ccbe31e9810bf27f175b546bcaab0f8b82" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
 backend = "pipx:conda-package-handling"
 specifiers = ["2.6.0"]
-uv = { path = ".mise/locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
+uv = { path = "locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
 
 [[tools."pipx:mypy"]]
 version = "2.4.1"
 backend = "pipx:mypy"
 specifiers = ["2.4.1"]
-uv = { path = ".mise/locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
+uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
 
 [[tools."pipx:pre-commit"]]
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = ".mise/locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:dcc8014d221287385b2c79ac4cddb909be2f2699b8a4ef5714a969e54f6ee62c" }
+uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:dcc8014d221287385b2c79ac4cddb909be2f2699b8a4ef5714a969e54f6ee62c" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
@@ -450,19 +454,19 @@ with = '["pre-commit-uv"]'
 version = "0.17.6"
 backend = "pipx:ruff"
 specifiers = ["0.17.6"]
-uv = { path = ".mise/locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
+uv = { path = "locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
 
 [[tools."pipx:ty"]]
 version = "0.0.113"
 backend = "pipx:ty"
 specifiers = ["0.0.113"]
-uv = { path = ".mise/locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
+uv = { path = "locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
 
 [[tools."pipx:unidep"]]
 version = "3.4.2"
 backend = "pipx:unidep"
 specifiers = ["3.4.2"]
-uv = { path = ".mise/locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
+uv = { path = "locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
 
 [[tools.pixi]]
 version = "0.85.0"
@@ -607,28 +611,28 @@ provenance = "github-attestations"
 
 [[tools.worktrunk]]
 version = "0.83.0"
-backend = "aqua:max-sixty/worktrunk"
+backend = "packslip:github.com/max-sixty/worktrunk"
 specifiers = ["0.83.0"]
 
 [tools.worktrunk."platforms.linux-arm64"]
 checksum = "sha256:92c68827a18b037c608b7728bcf7ce1d594771ac814bec7412a35129f276d4ae"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-aarch64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/776207072"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 
 [tools.worktrunk."platforms.linux-x64"]
 checksum = "sha256:e0dd5e5eb365890ddc7b255183c227e441fbb7da04cab5b72e54fa80fd21818b"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-x86_64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/776207130"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 
 [tools.worktrunk."platforms.macos-arm64"]
 checksum = "sha256:5e489089672b553b6277595875ef3479df011755153021c84def90eddaeef7b8"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/776207071"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 
 [tools.worktrunk."platforms.windows-x64"]
 checksum = "sha256:db4f76d81db05ac076566511948a5c8fa792910a7dcb15a1ac23a5409298fae8"
 url = "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/max-sixty/worktrunk/releases/assets/776207120"
+signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 
 [[tools.zellij]]
 version = "0.46.1"
