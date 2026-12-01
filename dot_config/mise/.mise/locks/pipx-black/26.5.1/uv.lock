@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-28T03:31:29.181166935Z"
+exclude-newer = "2026-11-29T03:26:28.580224802Z"
 
 [[package]]
 name = "black"
