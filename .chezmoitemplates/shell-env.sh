@@ -103,6 +103,12 @@ export BUN_INSTALL="$HOME/.bun"
 # native install auto-updating even with autoUpdates set to false in config.
 export DISABLE_AUTOUPDATER=1
 
+# T3 Code product analytics opt-out. The desktop app reads these from the
+# shell environment at launch; DO_NOT_TRACK is the cross-tool convention and
+# takes precedence over T3CODE_TELEMETRY_ENABLED.
+export T3CODE_TELEMETRY_ENABLED=false
+export DO_NOT_TRACK=1
+
 export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-$HOME/.local/opt/micromamba}"
 
 export JUPYTER_BIND_HOST="${JUPYTER_BIND_HOST:-127.0.0.1}"
