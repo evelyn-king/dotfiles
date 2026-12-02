@@ -115,54 +115,62 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.claude]]
-version = "2.1.333"
+version = "2.1.334"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-arm64"]
-checksum = "sha256:63573011c69345e4416632deafc3c691f4ee8f1522e68e0ce3c01f0da9907578"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.333/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/814023389"
+checksum = "sha256:9afdb0cba448bbf4f86cdc7d3fcac91ddca5e738b7cabf30758520f5a3ca3e5b"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818774495"
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:e1451a77c54da2a4e6d20a166b2b578188f96befd1c705eb9b4953db87ac66d0"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.333/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/814023959"
+checksum = "sha256:161135d81b11f9990c30b45f3d7875142000f712992c72c3718469b6f99488bc"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818775519"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:bcfae72f43b8b115b61a58087e2253bc959f9b0af30f839cdce43558958e5664"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.333/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/814023385"
+checksum = "sha256:f3e60680bded36e66e7c3fa660a9f4497d0d04c3d635e589bd064cc8659c46aa"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818774491"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:9c61950cca2bc7bec4094dee7a2396b2ce364a8bba17e8b4729c401b141012c4"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.333/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/814024030"
+checksum = "sha256:6fa2865a952c28ea0d4cdae13d719f2aabb56d71e5901938e1d0ac49df111bcd"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818775573"
 
 [[tools.codex]]
-version = "0.172.0"
+version = "0.173.0"
 backend = "aqua:openai/codex"
 specifiers = ["latest"]
 
 [tools.codex."platforms.linux-arm64"]
-checksum = "sha256:faf17b8071927f33346a805dc8cb45de4e08c0d75cf0e5e68cecddca28b8861e"
-url = "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/785025241"
+checksum = "sha256:607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/820217815"
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:63e3b00065ed7f62166d0522e17f663cb866a31d80d03e63365482ed34a1d991"
-url = "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/785031494"
+checksum = "sha256:9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/820223113"
 
 [tools.codex."platforms.macos-arm64"]
-checksum = "sha256:0970016d48209a09c4039139629ed79b4a31c5e3d864e792c043419d98fa6466"
-url = "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/785021808"
+checksum = "sha256:128aac3bc103ec9bceb98245b3354d3feb064291d80ee4895753b9174ef6e13c"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/820215274"
 
 [tools.codex."platforms.windows-x64"]
-checksum = "sha256:b723674d7caf26a3f55121a02d6cad8f3ac8ddf5860747a6edde1c904cf593af"
-url = "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/785029625"
+checksum = "sha256:898c1f28feb61d663993a101c2f63c6880fa8922e87e0933cfa3e88f7479f9c0"
+checksum_source = "mise-versions"
+url = "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/820221320"
 
 [[tools.fd]]
 version = "10.5.2"
@@ -427,7 +435,7 @@ uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:4d13c85f4536b76d5a6ff78afb8909ccbe31e9810bf27f175b546bcaab0f8b82" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:e690cfb42857bee7c295a70c4fecc16b36806b1a20a39d363159b33a9fd03337" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
@@ -445,7 +453,7 @@ uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:dcc8014d221287385b2c79ac4cddb909be2f2699b8a4ef5714a969e54f6ee62c" }
+uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:413f978740d36e482ed9bdb1c5bb25ba99f8eb4e71482aed3e1d2310b3337c28" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
