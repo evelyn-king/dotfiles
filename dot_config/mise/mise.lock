@@ -2,6 +2,23 @@
 
 lockfile_version = 2
 
+[[tools."aqua:1password/cli"]]
+version = "2.42.0"
+backend = "aqua:1password/cli"
+specifiers = ["2.42.0"]
+
+[tools."aqua:1password/cli"."platforms.linux-x64"]
+checksum = "sha256:261fe3844a43e7e83a3d85e8a9f36411729436a1d3add1dc7dd46cbbceebe9e5"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"
+
+[tools."aqua:1password/cli"."platforms.macos-arm64"]
+checksum = "sha256:216e86c6db491c752ccb7819b3b1851cc8456ea015a1f7c8a58dd103ef0a474e"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_darwin_arm64_v2.42.0.zip"
+
+[tools."aqua:1password/cli"."platforms.windows-x64"]
+checksum = "sha256:8c457a0dc852c15beb35af77717ed32294345a300e15c444ed42c79ebc4330e9"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_windows_amd64_v2.42.0.zip"
+
 [[tools.ast-grep]]
 version = "0.51.3"
 backend = "aqua:ast-grep/ast-grep"
@@ -407,31 +424,31 @@ url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243
 version = "26.10.1"
 backend = "pipx:black"
 specifiers = ["26.10.1"]
-uv = { path = ".mise/locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
+uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
 
 [[tools."pipx:conda-lock"]]
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = ".mise/locks/pipx-conda-lock/4.1.0", digest = "sha256:e690cfb42857bee7c295a70c4fecc16b36806b1a20a39d363159b33a9fd03337" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:184ed7a4456bd1c8a53d9a4584dbf79e3fc234b00205d7fec76851203cbb4b8e" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
 backend = "pipx:conda-package-handling"
 specifiers = ["2.6.0"]
-uv = { path = ".mise/locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
+uv = { path = "locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
 
 [[tools."pipx:mypy"]]
 version = "2.4.1"
 backend = "pipx:mypy"
 specifiers = ["2.4.1"]
-uv = { path = ".mise/locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
+uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
 
 [[tools."pipx:pre-commit"]]
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = ".mise/locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:413f978740d36e482ed9bdb1c5bb25ba99f8eb4e71482aed3e1d2310b3337c28" }
+uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:f23ddd46b726774fbd8f786cc44dda41dd3355b7cdc448b329f59352db0d1ce5" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
@@ -440,19 +457,19 @@ with = '["pre-commit-uv"]'
 version = "0.17.6"
 backend = "pipx:ruff"
 specifiers = ["0.17.6"]
-uv = { path = ".mise/locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
+uv = { path = "locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
 
 [[tools."pipx:ty"]]
 version = "0.0.113"
 backend = "pipx:ty"
 specifiers = ["0.0.113"]
-uv = { path = ".mise/locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
+uv = { path = "locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
 
 [[tools."pipx:unidep"]]
 version = "3.4.2"
 backend = "pipx:unidep"
 specifiers = ["3.4.2"]
-uv = { path = ".mise/locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
+uv = { path = "locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
 
 [[tools.pixi]]
 version = "0.85.0"
