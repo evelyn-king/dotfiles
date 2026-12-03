@@ -3,7 +3,7 @@ revision = 5
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-11-30T01:45:41.668600732Z"
+exclude-newer = "2026-12-01T05:14:50.438075906Z"
 
 [[package]]
 name = "annotated-types"
@@ -616,7 +616,7 @@ wheels = [
 
 [[package]]
 name = "ensureconda"
-version = "1.7.0"
+version = "1.8.0"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "appdirs" },
@@ -626,9 +626,9 @@ dependencies = [
     { name = "packaging" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/09/a6c41ba2e9ab10c9652758be3b0130278500084d280bb9bf703b97356191/ensureconda-1.7.0.tar.gz", hash = "sha256:03cf27ffc3c976f4770263ce4fd2740d32de636da30252195b0a8cd9b7e26558", size = 59615, upload-time = "2026-10-18T14:57:34.492Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/12/73/636b6169547a710ba12bc01df98644a9ab201bf1e371ce3af99774ab04b1/ensureconda-1.8.0.tar.gz", hash = "sha256:9ccb510f65d3618a9e5a8143b34306f687d73e86383e130b6fc1ba243bce6438", size = 26176, upload-time = "2026-12-01T00:13:26.819Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/41/d7/bdcbc4f3560e7922f9db447b3f00a724f0a76f61fc7d494590b8a7fb6b25/ensureconda-1.7.0-py3-none-any.whl", hash = "sha256:ec57364dacac5e7baacd5a972f2a92a7284fce6bcc578941a0e14c85cc5a3f04", size = 13713, upload-time = "2026-10-18T14:57:33.266Z" },
+    { url = "https://files.pythonhosted.org/packages/53/cb/2232f6218a985026117e10b8d0b5ad2bfd584b3d5e5569748c54736efdc1/ensureconda-1.8.0-py3-none-any.whl", hash = "sha256:2a461df460e2bc83ca86224b093b4e86e906abe94cce5de8edf96625c8221dce", size = 30085, upload-time = "2026-12-01T00:13:26.003Z" },
 ]
 
 [[package]]
@@ -1222,14 +1222,14 @@ wheels = [
 
 [[package]]
 name = "python-discovery"
-version = "1.9.8"
+version = "1.9.9"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "filelock" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e1/07/81ae90b187d2fa1731fbb3e729beb63aa28f51f4c1744cf46269e47d67aa/python_discovery-1.9.8.tar.gz", hash = "sha256:5d66dd004e6972687438a799fa0895b7a900c1b7324a525196f1826bf7cebb03", size = 148880, upload-time = "2026-11-28T01:30:10.02Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/8b/8ba2210506a25f82481d554833e475218d9d36e8bf1bb91649ba7d5ace32/python_discovery-1.9.9.tar.gz", hash = "sha256:6dfa5a9d3bb478eaf4f4e6afe55dc8367ec4bcca61715c7f5542d3c5b2df51e8", size = 153198, upload-time = "2026-11-30T15:50:31.977Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/ee/a9cf8b9a9d40654145b9ff928bbe4400bb98f5719f21d36d14c3e3f80461/python_discovery-1.9.8-py3-none-any.whl", hash = "sha256:4e0c3349272923b6f58db8c5dad111b09dec9d3e2c97f9b79023f8b2e9acf7ab", size = 99352, upload-time = "2026-11-28T01:30:08.625Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/63/22938d0afd3aff802a052c9d56fd118d305b752ef17f52e49e5d89f493d5/python_discovery-1.9.9-py3-none-any.whl", hash = "sha256:a69460fe821973cbe7586c6ddb6ccf2261debf2c05691b82c5c31a847615c309", size = 100440, upload-time = "2026-11-30T15:50:30.413Z" },
 ]
 
 [[package]]

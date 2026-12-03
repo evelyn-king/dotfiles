@@ -24,5 +24,5 @@ export MISE_CONFIG_DIR={{ printf "%s/dot_config/mise" .chezmoi.sourceDir | quote
 # lock run sees only the declarations in this repo.
 empty_system=$(mktemp -d)
 trap 'rmdir "$empty_system"' EXIT
-MISE_SYSTEM_CONFIG_DIR="$empty_system" "$mise" --cd / lock --global --platform linux-x64 --platform linux-arm64 --platform macos-arm64 --platform windows-x64 --bump
+MISE_SYSTEM_CONFIG_DIR="$empty_system" "$mise" --cd / lock --global --platform linux-x64 --platform macos-arm64 --platform windows-x64 --bump
 "$mise" --cd / bootstrap --only tools --locked

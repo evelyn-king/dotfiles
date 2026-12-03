@@ -2,27 +2,6 @@
 
 lockfile_version = 2
 
-[[tools."aqua:1password/cli"]]
-version = "2.42.0"
-backend = "aqua:1password/cli"
-specifiers = ["2.42.0"]
-
-[tools."aqua:1password/cli"."platforms.linux-arm64"]
-checksum = "sha256:e56c379fabafb393ce699258e484694abe464870fb41f35ce1b5c3f17868ba61"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_arm64_v2.42.0.zip"
-
-[tools."aqua:1password/cli"."platforms.linux-x64"]
-checksum = "sha256:261fe3844a43e7e83a3d85e8a9f36411729436a1d3add1dc7dd46cbbceebe9e5"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_linux_amd64_v2.42.0.zip"
-
-[tools."aqua:1password/cli"."platforms.macos-arm64"]
-checksum = "sha256:216e86c6db491c752ccb7819b3b1851cc8456ea015a1f7c8a58dd103ef0a474e"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_darwin_arm64_v2.42.0.zip"
-
-[tools."aqua:1password/cli"."platforms.windows-x64"]
-checksum = "sha256:8c457a0dc852c15beb35af77717ed32294345a300e15c444ed42c79ebc4330e9"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_windows_amd64_v2.42.0.zip"
-
 [[tools.ast-grep]]
 version = "0.51.3"
 backend = "aqua:ast-grep/ast-grep"
@@ -115,33 +94,32 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.claude]]
-version = "2.1.334"
+version = "2.1.335"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-arm64"]
-checksum = "sha256:9afdb0cba448bbf4f86cdc7d3fcac91ddca5e738b7cabf30758520f5a3ca3e5b"
+checksum = "sha256:763f46c185ab77ff9b6764f8e1ed70735a057ec928ef5440d19cadce1b2bbe7e"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818774495"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262055"
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:161135d81b11f9990c30b45f3d7875142000f712992c72c3718469b6f99488bc"
-checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818775519"
+checksum = "sha256:ccc2f6339c705bdc8dfc27ac667ee09043d14ff1363a99fca4e5daf43ec98aa5"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262701"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:f3e60680bded36e66e7c3fa660a9f4497d0d04c3d635e589bd064cc8659c46aa"
+checksum = "sha256:9e12e73e17dab594367d16d3a03b14bec5094f3045f0978bdc6bb2a86490d7af"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818774491"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262058"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:6fa2865a952c28ea0d4cdae13d719f2aabb56d71e5901938e1d0ac49df111bcd"
+checksum = "sha256:a0720ce37b758366a4464bad0ac5fac0b0e5adeb1be6ebefc114c5b9f3829a63"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.334/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/818775573"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262738"
 
 [[tools.codex]]
 version = "0.173.0"
@@ -380,25 +358,25 @@ backend = "npm:tree-sitter-cli"
 specifiers = ["0.27.2"]
 
 [[tools.opencode]]
-version = "2.4.3"
+version = "2.4.4"
 backend = "aqua:anomalyco/opencode"
 specifiers = ["latest"]
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
+checksum = "sha256:dabc62db332545a43a8fa176fefd99294527ddf44d882772a6a9b527430a2e9a"
+url = "https://opencode.ai/files/bin/2.4.4/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
+checksum = "blake3:214dc555fb9c8d108e4462edb4842ec336121cafd4b3c81e7761df9b4e2333c3"
+url = "https://opencode.ai/files/bin/2.4.4/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "sha256:81a7abcf4587e2d48ff814206a41ae9ff3937efec155eb4e74d4ba034e678233"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-arm64.zip"
+checksum = "sha256:c625fe4af6a9351b80f11eecb3932a58484bd3c83dd71dfe4428fbe327317b7b"
+url = "https://opencode.ai/files/bin/2.4.4/opencode-darwin-arm64.zip"
 
 [tools.opencode."platforms.windows-x64"]
-checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
+checksum = "sha256:17b890858f5d13a1adca08bacaf866d15baa63c46cf68ff9309493989a7ffa2d"
+url = "https://opencode.ai/files/bin/2.4.4/opencode-windows-x64.zip"
 
 [[tools.pi]]
 version = "1.7.0"
@@ -429,31 +407,31 @@ url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243
 version = "26.10.1"
 backend = "pipx:black"
 specifiers = ["26.10.1"]
-uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
+uv = { path = ".mise/locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870b8c4736327e576dfbd7e1247120269abe41c2c44077" }
 
 [[tools."pipx:conda-lock"]]
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:e690cfb42857bee7c295a70c4fecc16b36806b1a20a39d363159b33a9fd03337" }
+uv = { path = ".mise/locks/pipx-conda-lock/4.1.0", digest = "sha256:e690cfb42857bee7c295a70c4fecc16b36806b1a20a39d363159b33a9fd03337" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
 backend = "pipx:conda-package-handling"
 specifiers = ["2.6.0"]
-uv = { path = "locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
+uv = { path = ".mise/locks/pipx-conda-package-handling/2.6.0", digest = "sha256:5389c03eca547eccdf8cfef8e1dfc53e0de1ac7d5531e81b7247e6b8de5ed4f3" }
 
 [[tools."pipx:mypy"]]
 version = "2.4.1"
 backend = "pipx:mypy"
 specifiers = ["2.4.1"]
-uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
+uv = { path = ".mise/locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643578898bba4876adf25bd7f824729396616b435c3" }
 
 [[tools."pipx:pre-commit"]]
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:413f978740d36e482ed9bdb1c5bb25ba99f8eb4e71482aed3e1d2310b3337c28" }
+uv = { path = ".mise/locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:413f978740d36e482ed9bdb1c5bb25ba99f8eb4e71482aed3e1d2310b3337c28" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
@@ -462,19 +440,19 @@ with = '["pre-commit-uv"]'
 version = "0.17.6"
 backend = "pipx:ruff"
 specifiers = ["0.17.6"]
-uv = { path = "locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
+uv = { path = ".mise/locks/pipx-ruff/0.17.6", digest = "sha256:997f466da818125da69c0c0002b32093a7cbf38d9f03c447ef4ebdb266c90a05" }
 
 [[tools."pipx:ty"]]
 version = "0.0.113"
 backend = "pipx:ty"
 specifiers = ["0.0.113"]
-uv = { path = "locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
+uv = { path = ".mise/locks/pipx-ty/0.0.113", digest = "sha256:55c734d9d204dbfedea189e4f207422ee6fd38546798a7f2b535d0772db04004" }
 
 [[tools."pipx:unidep"]]
 version = "3.4.2"
 backend = "pipx:unidep"
 specifiers = ["3.4.2"]
-uv = { path = "locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
+uv = { path = ".mise/locks/pipx-unidep/3.4.2", digest = "sha256:9fc8b48e40fd30d714c124646253dcb2065c8ab70ccac0690ad839473dd08173" }
 
 [[tools.pixi]]
 version = "0.85.0"
@@ -564,28 +542,28 @@ url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-w
 url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901544"
 
 [[tools.usage]]
-version = "7.4.1"
+version = "7.5.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:c2a8631b5c0601580a3d0908ac1dfddcee5e45f27f35981bf9f09c653c7608cd"
-url = "https://github.com/jdx/usage/releases/download/v7.4.1/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:ad85eec2668ab5e44354cf3a5eafcaa62d5736d91755cb25a8d20d19c8d50bc2"
+url = "https://github.com/jdx/usage/releases/download/v7.5.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:4d21ce353b671d4aa4bbf4bb2719ae15c9a82d6d2268516d24f7eb5dd061533d"
-url = "https://github.com/jdx/usage/releases/download/v7.4.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:b9968b6f7d94d5eae0541fba65f1eb5b7c01ba5c47b04654b4e1edcc73611cde"
+url = "https://github.com/jdx/usage/releases/download/v7.5.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:c10054cc2649a25c9a88522f8c891166f3a3151fe2cd1b20ebde3194a938ae91"
-url = "https://github.com/jdx/usage/releases/download/v7.4.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:f268ccc44afb585ff45235e14f2c1adbe74cec0d06fccdfdc12be60c6cfb70f0"
+url = "https://github.com/jdx/usage/releases/download/v7.5.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:ee863aa1a1173fa84dbaa9707f52c14fcc3115e283eb6b842979cc5a38ba6fc8"
-url = "https://github.com/jdx/usage/releases/download/v7.4.1/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:751a94d25e3c554e3c2d04b6997480dc8052dc57fb3d6b4baf6feca0a8367667"
+url = "https://github.com/jdx/usage/releases/download/v7.5.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 
 [[tools.uv]]
