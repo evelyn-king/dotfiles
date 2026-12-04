@@ -19,6 +19,7 @@ theme remove <name>        # one you installed
 | Target | How |
 |---|---|
 | Windows Terminal | Writes the palette as the `Omarchy` scheme into a JSON fragment under `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Omarchy\`. The managed `settings.json` selects that scheme in `profiles.defaults`. |
+| Rex | Writes the palette to `%LOCALAPPDATA%\Superlogical\Rex\palettes\omarchy.ini`. The managed `config.ini` selects `omarchy` for both light and dark mode. |
 | Everything in the terminal | Starship, PSReadLine, fzf, eza, lazygit and bat (`BAT_THEME=ansi`) use ANSI colours, so they follow the scheme. |
 | Neovim | `lua/plugins/theme.lua` loads the theme's `neovim.lua`, or one rendered from Omarchy's template for themes without one. Takes effect in new Neovim sessions. |
 | Windows | Dark or light mode from the theme's `mode`, the accent colour from `accent`, and the wallpaper. WebP wallpapers are converted to JPEG in `~/.cache/omarchy/backgrounds`. |

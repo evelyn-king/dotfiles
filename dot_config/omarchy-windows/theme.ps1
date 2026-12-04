@@ -472,6 +472,17 @@ function Update-WindowsTerminal {
     }
 }
 
+# Rex reads colour palettes from a palettes folder next to its config.ini,
+# which the managed config.ini points at "omarchy" in both light and dark
+# mode.
+function Update-Rex {
+    $rendered = Join-Path $CurrentTheme 'rex.ini'
+    if (-not (Test-Path -LiteralPath $rendered) -or -not $env:LOCALAPPDATA) { return }
+    $rexDir = Join-Parts $env:LOCALAPPDATA 'Superlogical' 'Rex'
+    if (-not (Test-Path -LiteralPath $rexDir)) { return }
+    Write-Utf8 (Join-Parts $rexDir 'palettes' 'omarchy.ini') ([IO.File]::ReadAllText($rendered))
+}
+
 # VS Code: a theme's vscode.json names a marketplace theme to install and
 # select. settings.json is JSONC, so it is edited in place rather than
 # round-tripped through a strict parser, as omarchy-theme-set-vscode does.
@@ -586,6 +597,7 @@ function Set-Theme([string]$Name, [bool]$Advance = $true) {
 
     if ($script:OnWindows) {
         Update-WindowsTerminal
+        Update-Rex
         if ($Wait) { Invoke-WindowsApply } else { Start-WindowsApply }
     }
     Invoke-ThemeHooks $slug
