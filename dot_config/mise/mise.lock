@@ -113,7 +113,6 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x
 [[tools.claude]]
 version = "2.1.335"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["latest"]
 
 [tools.claude."platforms.linux-arm64"]
 checksum = "sha256:763f46c185ab77ff9b6764f8e1ed70735a057ec928ef5440d19cadce1b2bbe7e"
@@ -121,22 +120,28 @@ checksum_source = "mise-versions"
 url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262055"
 
+[[tools.claude]]
+version = "2.1.336"
+backend = "aqua:anthropics/claude-code"
+specifiers = ["latest"]
+
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:ccc2f6339c705bdc8dfc27ac667ee09043d14ff1363a99fca4e5daf43ec98aa5"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262701"
+checksum = "sha256:e317697c3f95db4c980335a467a6947604951e977ac623691e4cb8845c37b86c"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429532"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:9e12e73e17dab594367d16d3a03b14bec5094f3045f0978bdc6bb2a86490d7af"
+checksum = "sha256:ded3d65bb6fd52e9c42099a50792abb4ad6b59b8a04737920c5296963df7ed72"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262058"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428830"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:a0720ce37b758366a4464bad0ac5fac0b0e5adeb1be6ebefc114c5b9f3829a63"
+checksum = "sha256:d2ca784c621944c5cf25f56658863d6b2332c6ed1af5e0b21add85e3da4332c6"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.335/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/824262738"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429594"
 
 [[tools.codex]]
 version = "0.173.0"
@@ -398,27 +403,34 @@ url = "https://opencode.ai/files/bin/2.4.4/opencode-windows-x64.zip"
 [[tools.pi]]
 version = "1.7.0"
 backend = "aqua:earendil-works/pi"
-specifiers = ["latest"]
 
 [tools.pi."platforms.linux-arm64"]
 checksum = "sha256:cd209cfc90fb94fb4b00ccd785a8d64a4a154f924e52f88febeb6cf36d5c9a24"
 url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243842"
 
+[[tools.pi]]
+version = "1.8.0"
+backend = "aqua:earendil-works/pi"
+specifiers = ["latest"]
+
 [tools.pi."platforms.linux-x64"]
-checksum = "sha256:42f7ed67e83f727fe51dd2746d50dc45c7d1784159a9518296a282402ac68f4a"
-url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243839"
+checksum = "sha256:acb943e33e71fe6f4db786f869724d3f43fa20dccac5d6b6b7e0d7461831a2f0"
+checksum_source = "mise-versions"
+url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/827051935"
 
 [tools.pi."platforms.macos-arm64"]
-checksum = "sha256:ff95a9ae160a55bb0417b35031a86c3fa52b39216999fba540b53568f2efc6eb"
-url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243847"
+checksum = "sha256:d5e34f47eea56ec0aad6ef1a3bebb7256dc33392cae5b642f51a35a8443604c4"
+checksum_source = "mise-versions"
+url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/827051933"
 
 [tools.pi."platforms.windows-x64"]
-checksum = "sha256:e98bb945fb7f6917a4bea1956759ce9faf07cf6bdd8c42bfef521eccf2276a17"
-url = "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-windows-x64.zip"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/801243908"
+checksum = "sha256:0281e77aa0f6f0c7d7dbdc06dd1506595641fc33668bade8ab5e319d686ed879"
+checksum_source = "mise-versions"
+url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-windows-x64.zip"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/827052045"
 
 [[tools."pipx:black"]]
 version = "26.10.1"
