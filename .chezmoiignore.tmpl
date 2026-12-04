@@ -57,9 +57,14 @@ install-omarchy-packages.sh
 .config/omarchy-windows
 .config/omarchy-windows/**
 theme-refresh.ps1
+# Windows-only app settings, such as Rex's under %AppData% and %LocalAppData%.
+AppData
+AppData/**
 {{- end }}
 
 {{- if eq .chezmoi.os "windows" }}
+# Rex on Windows reads %AppData%\rex\init.lua, rendered from the same source.
+.config/rex/**
 # chezmoi cannot execute a bash/sh target on native Windows: there is no
 # associated interpreter, so the script fails to fork/exec outright rather
 # than just misbehaving. mise-install.sh and mise-lock-link.sh have PowerShell
