@@ -358,7 +358,7 @@ uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:0edc3c722a4aacc432870
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:4845b3aa4acc297444fde4b5b02019aa77397eb95bf346e6b48d35c493aeb67e" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:7bbce717654625b5dd9d39714442fdcc2292b9ed156bb156b97154271c2ac6ca" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
@@ -376,7 +376,7 @@ uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:f23ddd46b726774fbd8f786cc44dda41dd3355b7cdc448b329f59352db0d1ce5" }
+uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:1fcffc6e115defb94a5183d13c274d94f377ed4d74d74422b26a0bc51a4500a2" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
