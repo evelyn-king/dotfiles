@@ -32,5 +32,5 @@ require("default.hypr.toggles")
 -- OMASNAP_SCREENSHOT_DIR directly; OMARCHY_SCREENSHOT_DIR is the legacy name.
 hl.env("OMASNAP_SCREENSHOT_DIR", os.getenv("HOME") .. "/local-codex/screenshots")
 
--- Keep Steam's interface at 100% scaling.
-hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1")
+-- Scale Steam's interface to 150%: a middle ground between the 2x laptop screen and the 1.25x external monitor.
+hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.5")
