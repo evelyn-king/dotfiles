@@ -33,6 +33,9 @@ hl.unbind("SUPER + SHIFT + W")
 hl.unbind("SUPER + I")
 hl.unbind("SUPER + SHIFT + I")
 
+-- Turn the Tailscale exit node (eviebox) on or off.
+o.bind("SUPER + ALT + V", "Exit node", os.getenv("HOME") .. "/.local/bin/exit-node-toggle")
+
 -- Add a new binding.
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
 
