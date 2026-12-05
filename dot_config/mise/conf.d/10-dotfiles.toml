@@ -60,7 +60,7 @@ pi = "latest"
 "pipx:pre-commit" = { version = "4.7.0", with = "pre-commit-uv" }
 
 # --- javascript tooling -----------------------------------------------------
-"npm:@doist/todoist-cli" = "5.13.0"
+"npm:@todoist/cli" = "7.9.2"
 "npm:@googleworkspace/cli" = "0.22.5"
 "npm:tree-sitter-cli" = "0.27.2"
 

@@ -293,15 +293,15 @@ url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
 checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea50806920c"
 url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
 
-[[tools."npm:@doist/todoist-cli"]]
-version = "5.13.0"
-backend = "npm:@doist/todoist-cli"
-specifiers = ["5.13.0"]
-
 [[tools."npm:@googleworkspace/cli"]]
 version = "0.22.5"
 backend = "npm:@googleworkspace/cli"
 specifiers = ["0.22.5"]
+
+[[tools."npm:@todoist/cli"]]
+version = "7.9.2"
+backend = "npm:@todoist/cli"
+specifiers = ["7.9.2"]
 
 [[tools."npm:tree-sitter-cli"]]
 version = "0.27.2"
