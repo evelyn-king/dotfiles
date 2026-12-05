@@ -3,8 +3,8 @@
 # Set up Tailscale, Dropbox and 1Password with Omarchy's own service
 # installers, the scripts its Install > Service menu runs, and keep Superwhisper
 # as the dictation backend in place of Voxtype. Installing the
-# packages alone leaves out what those scripts add: Dropbox's tray and Nautilus
-# dependencies, a Dropbox daemon started inside the desktop session through
+# packages alone leaves out what those scripts add: Dropbox's tray
+# dependency, a Dropbox daemon started inside the desktop session through
 # uwsm-app, the tailscaled unit, the tailnet login, operator access for the
 # local user, Taildrop receive, both bar plugins, and 1Password's Chromium
 # extension policy. Calling the installers, rather than copying their steps,
@@ -90,8 +90,10 @@ tailscale_gap() {
 # Omarchy's own `omarchy installed service dropbox` is not used: it treats
 # `dropbox-cli running` as exit 0 when running, but that command exits 1 when
 # Dropbox runs and 0 when it does not, so the check passes either way.
+# Omarchy 4.6 replaced Nautilus with Folio and dropped nautilus-dropbox from
+# the installer, so it is not required here.
 dropbox_gap() {
-  missing_packages dropbox dropbox-cli libappindicator python-gpgme nautilus-dropbox && return 0
+  missing_packages dropbox dropbox-cli libappindicator python-gpgme && return 0
   if ! plugin_enabled omarchy.dropbox; then
     echo "the Dropbox bar plugin is not enabled"
     return 0

@@ -52,7 +52,7 @@ case "$1 $2" in
         ;;
       # Dropbox starts in the background, so the fake leaves it not running.
       dropbox)
-        drop_packages dropbox dropbox-cli libappindicator python-gpgme nautilus-dropbox
+        drop_packages dropbox dropbox-cli libappindicator python-gpgme
         touch "$STATE/plugin-omarchy.dropbox"
         ;;
       1password)
@@ -244,9 +244,9 @@ class OmarchyServicesTests(unittest.TestCase):
 
     def test_each_dropbox_gap_runs_only_the_dropbox_installer(self):
         gaps = {
-            "missing packages: libappindicator nautilus-dropbox":
+            "missing packages: libappindicator python-gpgme":
                 lambda: (self.state / "pkgs-missing").write_text(
-                    "libappindicator\nnautilus-dropbox\n"),
+                    "libappindicator\npython-gpgme\n"),
             "Dropbox bar plugin":
                 lambda: (self.state / "plugin-omarchy.dropbox").unlink(),
             "Dropbox is not running":
@@ -312,6 +312,14 @@ class OmarchyServicesTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(calls, ["dictation", "remove-dictation"])
 
+    def test_nautilus_dropbox_is_not_required(self):
+        # Omarchy 4.6's installer no longer installs it, so a host without it
+        # is complete and the installer must not run.
+        (self.state / "pkgs-missing").write_text("nautilus-dropbox\n")
+        result, calls = self.run_hook()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls, [])
+
     def test_extension_policy_is_not_needed_without_chromium(self):
         (self.extensions / EXTENSION).unlink()
         self.chromium(False)
@@ -324,7 +332,7 @@ class OmarchyServicesTests(unittest.TestCase):
             flag.unlink()
         (self.extensions / EXTENSION).unlink()
         (self.state / "pkgs-missing").write_text(
-            "nautilus-dropbox\n1password\n1password-cli\nsuperwhisper-bin\n")
+            "dropbox\n1password\n1password-cli\nsuperwhisper-bin\n")
         result, calls = self.run_hook()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(calls,
