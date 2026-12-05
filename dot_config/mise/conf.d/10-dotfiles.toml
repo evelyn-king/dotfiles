@@ -18,7 +18,7 @@
 # Project configs can opt into lockfiles; global locks are refreshed explicitly.
 lockfile = true
 # Limit automatic locking and plain `mise lock` to the supported hosts.
-lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
+lockfile_platforms = ["linux-x64", "macos-arm64", "windows-x64"]
 # Ask gh for keyring-backed credentials instead of only reading hosts.yml.
 github.credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 # uv and bun are faster than the pipx/npm defaults.
@@ -36,12 +36,12 @@ upgrade.auto_prune = false
 [tools]
 
 # --- runtimes ---------------------------------------------------------------
-node = "26.8.1"
-python = "3.14.7"
-go = "1.27.1"
+node = "26.14.0"
+python = "3.14.10"
+go = "1.27.4"
 rust = { version = "stable", profile = "default" }
-bun = "1.4.0"
-uv = "0.12.10"
+bun = "1.4.5"
+uv = "0.13.10"
 
 # --- coding agents ----------------------------------------------------------
 claude = "latest"
@@ -50,19 +50,19 @@ opencode = "latest"
 pi = "latest"
 
 # --- python tooling ---------------------------------------------------------
-"pipx:black" = "26.5.1"
-"pipx:conda-lock" = "4.0.2"
+"pipx:black" = "26.10.1"
+"pipx:conda-lock" = "4.1.0"
 "pipx:conda-package-handling" = "2.6.0"
-"pipx:mypy" = "2.3.1"
-"pipx:ruff" = "0.16.6"
-"pipx:ty" = "0.0.84"
+"pipx:mypy" = "2.4.1"
+"pipx:ruff" = "0.17.6"
+"pipx:ty" = "0.0.113"
 "pipx:unidep[all]" = "3.4.2"
-"pipx:pre-commit" = { version = "4.6.2", with = "pre-commit-uv" }
+"pipx:pre-commit" = { version = "4.7.0", with = "pre-commit-uv" }
 
 # --- javascript tooling -----------------------------------------------------
-"npm:@doist/todoist-cli" = "5.5.2"
+"npm:@doist/todoist-cli" = "5.13.0"
 "npm:@googleworkspace/cli" = "0.22.5"
-"npm:tree-sitter-cli" = "0.27.0"
+"npm:tree-sitter-cli" = "0.27.2"
 
 # --- other ------------------------------------------------------------------
 # herdr, tree-sitter-cli and usage also exist as Omarchy system packages, and
@@ -71,11 +71,10 @@ pi = "latest"
 # whatever Arch last shipped, which trailed by 5.1.0 to 6.6.1 on usage and
 # 0.26.9 to 0.26.13 on tree-sitter. The system copies stay installed for
 # anything that calls them by absolute path.
-"aqua:1password/cli" = "2.41.0"
-gcloud = "586.0.0"
+gcloud = "594.0.1"
 gh = "latest"
-herdr = "0.8.2"
-jj = "0.46.0"
-micromamba = "2.9.0-0"
-pixi = "0.79.0"
+herdr = "0.9.5"
+jj = "0.47.1"
+micromamba = "2.10.0-0"
+pixi = "0.85.0"
 usage = "latest"

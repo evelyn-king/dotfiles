@@ -101,14 +101,22 @@ the terminal, editors and btop alone.
 
 ## Post-apply services
 
-The package hook installs the Tailscale and Dropbox packages, but it does not do
-account setup. Run Omarchy's service installers from an interactive desktop
-session after the apply:
+The package hook installs the Tailscale, Dropbox and 1Password packages. The
+last apply hook, `run_after_zz-omarchy-services.sh.tmpl`, then runs Omarchy's
+own service installers, the ones its Install > Service menu uses, for any
+service that is not fully set up:
 
 ```bash
 omarchy install service tailscale
 omarchy install service dropbox
+omarchy install service 1password
 ```
+
+Each installer runs only while something is missing, so a configured host
+skips them all. The Tailscale installer waits for a browser login and all of
+them use sudo, so the hook runs them only when `chezmoi apply` runs from a
+terminal in the desktop session. A headless or SSH apply names what is missing and
+continues, and the commands above finish the job by hand.
 
 The Tailscale installer uses elevated privileges to enable `tailscaled`, opens
 the browser login, grants the local user operator access, enables Taildrop
@@ -121,11 +129,41 @@ tailscale status
 tailscale debug prefs
 ```
 
-The Dropbox installer adds its service dependencies, starts the daemon, and adds
-the bar plugin. Finish the account login in the browser, then verify it:
+The Dropbox installer adds its service dependencies, starts the daemon inside
+the desktop session, and adds the bar plugin. The hook also restarts Dropbox
+through the installer when it is not running. Finish the account login in the
+browser, then verify it:
 
 ```bash
 dropbox-cli status
+```
+
+The 1Password installer adds the app and its CLI, writes Chromium's extension
+policy when Chromium is installed, and opens the app. The `1password-cli`
+package owns `op` on Omarchy because its `/usr/bin/op` carries the setgid
+`onepassword-cli` group, which the desktop app requires before it unlocks the
+CLI. A mise copy would shadow it on `PATH` without that group, so mise skips
+`op` on Omarchy; the mise package list explains the split. Turn on the app's
+CLI integration in its developer settings, then verify it:
+
+```bash
+command -v op # /usr/bin/op
+op whoami
+```
+
+Bitwarden has no service installer. Omarchy's menu entry only installs and
+opens the packages the manifest already lists.
+
+The same hook keeps Superwhisper as the dictation backend and Voxtype off the
+host. When Superwhisper is missing or is not the default backend, it runs
+`omarchy install dictation superwhisper --background`, which installs the
+package, sets a `Ctrl+Alt+Space` toggle shortcut and makes it the default. When
+Voxtype is installed, it then runs `omarchy remove dictation voxtype`. Verify
+the result with:
+
+```bash
+omarchy default dictation # superwhisper
+pacman -Qq voxtype-bin    # package not found
 ```
 
 The shared manifest does not manage Ollama. Its CPU, NVIDIA, AMD and Vulkan

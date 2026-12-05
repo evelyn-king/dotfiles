@@ -88,7 +88,7 @@ if ((Test-DotfilesCommand mise) -and (Test-DotfilesCommand chezmoi)) {
         $env:MISE_CONFIG_DIR = Join-Path $sourceDir 'dot_config/mise'
         try {
             $env:MISE_SYSTEM_CONFIG_DIR = $emptySystem
-            mise --cd / lock --global --platform linux-x64 --platform linux-arm64 --platform macos-arm64 --platform windows-x64 --bump
+            mise --cd / lock --global --platform linux-x64 --platform macos-arm64 --platform windows-x64 --bump
             if ($LASTEXITCODE -ne 0) { return }
             $env:MISE_SYSTEM_CONFIG_DIR = $previousSystem
             mise --cd / bootstrap --only tools --locked

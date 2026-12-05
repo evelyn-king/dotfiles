@@ -5,11 +5,11 @@
 # The checksums are for the release tarballs; take them from the release's
 # SHASUMS256.txt.
 mise:
-  version: "2026.9.12"
+  version: "2026.11.15"
   sha256:
-    linux-arm64: e4a0921da0a76ce4666832d5b57b6f0eb9f22d149ba92845ebae4c38638c6775
-    linux-x64: b4058dece685259910d3aba5782445996eea79dbdb3cf952a6eb81aadf0373ff
-    macos-arm64: 0f1c7f3e74d8c9ae82976e6990058f2bc68821acc6b4c37a68c206c836692419
+    linux-arm64: f69e0c172e312dc9c2a193d1e654f9853a2fa71d23b9ec0bbea066211c7de12a
+    linux-x64: 5f70c8b281b4b1d1a4e69c4e80ae9f41c3fe80c5adaf7078ea11411a43e2dd5d
+    macos-arm64: 67b3b4ed4cbef2b67f077ca2f418886bc0ede86c88dcd606d8a7c3c908046b1a
 
 # Omarchy's stock themes and colour templates for the Windows theme switcher
 # (docs/windows-themes.md). Bump the commit to pick up new themes.

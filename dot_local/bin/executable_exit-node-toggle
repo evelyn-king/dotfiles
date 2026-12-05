@@ -1,0 +1,23 @@
+#!/bin/bash
+# Turn the Tailscale exit node on or off, and say which in a notification.
+# Bound to Super+Alt+V in ~/.config/hypr/bindings.lua (managed by chezmoi).
+
+node=eviebox
+
+notify() { notify-send -a Tailscale "$@"; }
+
+current=$(tailscale status --json 2>/dev/null | jq -r '.Peer[]? | select(.ExitNode) | .HostName')
+
+if [[ -n $current ]]; then
+  if err=$(tailscale set --exit-node= 2>&1); then
+    notify "Exit node off" "Traffic goes out through your local network"
+  else
+    notify -u critical "Couldn't turn off the exit node" "$err"
+  fi
+else
+  if err=$(tailscale set --exit-node="$node" --exit-node-allow-lan-access=true 2>&1); then
+    notify "Exit node on" "Traffic goes out through $node"
+  else
+    notify -u critical "Couldn't use $node as exit node" "$err"
+  fi
+fi

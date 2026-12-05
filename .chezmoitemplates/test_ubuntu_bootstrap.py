@@ -103,6 +103,7 @@ class UbuntuBootstrapTests(unittest.TestCase):
             for relative in (
                 ".chezmoidata/versions.yaml",
                 ".chezmoitemplates/mise-config-hashes.tmpl",
+                ".chezmoitemplates/omarchy-detect.tmpl",
                 "run_onchange_after_mise-install.sh.tmpl",
                 "dot_config/mise/mise.lock",
             ):

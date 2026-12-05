@@ -3,9 +3,4 @@ Rendered once at `chezmoi init`, not on every apply. After pulling a change to
 this template, run `chezmoi init` again so the generated
 ~/.config/chezmoi/chezmoi.toml picks it up.
 */ -}}
-workingTree = {{ .chezmoi.sourceDir | quote }}
 sourceDir = {{ .chezmoi.sourceDir | quote }}
-
-[cd]
-  command = "bash"
-  args = ["-i"]

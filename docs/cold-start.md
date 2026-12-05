@@ -139,9 +139,10 @@ sudo systemctl reboot
 ```
 
 After logging back in, run the second apply to resolve executable paths in
-templates against the installed tools. Then complete the
-interactive Tailscale and Dropbox steps in
-[package-lists/omarchy-linux.md](package-lists/omarchy-linux.md), and build the
+templates against the installed tools. Run it from a terminal in the desktop
+session: it also runs Omarchy's Tailscale, Dropbox and 1Password installers,
+which need the browser login and sudo described in
+[package-lists/omarchy-linux.md](package-lists/omarchy-linux.md). Then build the
 [Jupyter environments](jupyter.md) if this host will run notebooks.
 
 ```bash

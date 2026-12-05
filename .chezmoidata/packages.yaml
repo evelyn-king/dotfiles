@@ -2,6 +2,8 @@
 # additive: it restores missing entries but never removes unlisted packages.
 omarchyPackages:
   pacman:
+    - 1password
+    - 1password-cli
     - atuin
     - aws-cli-v2
     - bitwarden
@@ -20,6 +22,7 @@ omarchyPackages:
     - git-delta
     - graphviz
     - hyperfine
+    - ipp-usb
     - keychain
     - lazygit
     - lua-language-server
@@ -28,7 +31,9 @@ omarchyPackages:
     - pinentry
     - protonmail-bridge
     - ripgrep
+    - sane-airscan
     - sccache
+    - simple-scan
     - starship
     - tailscale
     - vim
@@ -37,6 +42,7 @@ omarchyPackages:
     - zed
     - zoxide
     - zsh
+    - zstd
   aur:
     - proton-mail-bin
     - slack-desktop

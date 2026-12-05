@@ -14,6 +14,7 @@
 # itself: run_before_00-install-mise installs the pinned release.
 
 tap "nikitabobko/tap"
+tap "anomalyco/tap"
 
 # --- shell and terminal -----------------------------------------------------
 brew "atuin"
@@ -69,6 +70,7 @@ brew "portaudio"
 brew "sccache"
 brew "shellcheck"
 brew "sqlite"
+brew "zstd"
 
 # --- documents, data and ML -------------------------------------------------
 brew "llama.cpp"
@@ -145,6 +147,7 @@ cask "obsidian"
 cask "raindropio", greedy: true
 cask "todoist-app"
 cask "zotero"
+cask "anomalyco/tap/hex", trusted: true
 
 # --- communication ---
 cask "discord"
@@ -152,6 +155,9 @@ cask "proton-mail-bridge"
 cask "proton-mail"
 cask "signal"
 cask "zoom"
+
+# --- games ---
+cask "steam"
 
 # --- office and documents ---
 cask "basictex"

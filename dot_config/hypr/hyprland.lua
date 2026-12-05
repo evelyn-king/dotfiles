@@ -28,8 +28,6 @@ require("default.hypr.toggles")
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
 
--- Save screenshots into the journal instead of ~/Pictures.
-hl.env("OMARCHY_SCREENSHOT_DIR", os.getenv("HOME") .. "/local-journal/screenshots")
-
--- Keep Steam's interface at 100% scaling.
-hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1")
+-- Save screenshots into local-codex instead of ~/Pictures. Omasnap reads
+-- OMASNAP_SCREENSHOT_DIR directly; OMARCHY_SCREENSHOT_DIR is the legacy name.
+hl.env("OMASNAP_SCREENSHOT_DIR", os.getenv("HOME") .. "/local-codex/screenshots")

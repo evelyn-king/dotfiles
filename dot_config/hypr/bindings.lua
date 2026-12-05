@@ -24,6 +24,18 @@ o.bind("SUPER + SHIFT + ALT + G", "Slack", { launch = "gtk-launch slack", focus 
 -- Second password manager alongside the default 1Password on SUPER + SHIFT + SLASH.
 o.bind("SUPER + SHIFT + ALT + SLASH", "Bitwarden", { launch = "bitwarden-desktop" })
 
+-- Drop the X, X Post and Omawrite defaults.
+hl.unbind("SUPER + SHIFT + X")
+hl.unbind("SUPER + SHIFT + ALT + X")
+hl.unbind("SUPER + SHIFT + W")
+
+-- Single keyboard layout, so drop the input language switchers.
+hl.unbind("SUPER + I")
+hl.unbind("SUPER + SHIFT + I")
+
+-- Turn the Tailscale exit node (eviebox) on or off.
+o.bind("SUPER + ALT + V", "Exit node", os.getenv("HOME") .. "/.local/bin/exit-node-toggle")
+
 -- Add a new binding.
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
 
