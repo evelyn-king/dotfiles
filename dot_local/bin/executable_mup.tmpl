@@ -7,7 +7,7 @@
 #
 # The committed lock is one cross-platform artifact and the source tree holds the
 # only copy, so refreshing it is not a per-machine job: every run resolves every
-# declared tool for all four target platforms, whichever machine it runs on.
+# declared tool for all three target platforms, whichever machine it runs on.
 # Scoping a run to its own host is what makes it destructive, because `mise lock`
 # prunes whatever that run did not resolve, taking the other platforms' artifacts
 # with it. All supported hosts declare the same tools, so any one can refresh the
