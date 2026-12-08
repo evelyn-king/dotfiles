@@ -284,6 +284,17 @@ winget install --id Git.Git
 winget install --id Microsoft.PowerShell
 ```
 
+Neovim's tree-sitter parsers need a C compiler, and Rust needs the same one to
+link. Install Microsoft's Build Tools with the C++ workload. It is several GB and
+asks for elevation:
+
+```powershell
+winget install --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+This is a manual step because the package list in `conf.d/30-windows.toml` cannot
+pass `--override`, and without it the install has no compiler.
+
 Use a mise release at least as new as the pin in `.chezmoidata/versions.yaml`.
 Open a new shell and confirm that both `mise --version` and `chezmoi --version`
 work before the first apply. The apply stops if `mise` is not on `PATH`. A
