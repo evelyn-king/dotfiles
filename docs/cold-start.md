@@ -267,6 +267,13 @@ Developer Mode is not required. The repository creates no symlinks on Windows,
 and none of the steps here need elevation apart from installers that ask for it
 and the one-time [ssh-agent setup](#ssh-keys).
 
+Smart App Control must be off, under **Windows Security** > **App & browser
+control**. It blocks unsigned binaries from loading, including DLLs in mise's
+Python and Neovim's bundled parsers, so Python tools fail with "An Application
+Control policy has blocked this file". Defender antivirus can stay on. Read the
+note on that page before turning it off: Windows may not let you turn it back on
+without a reset.
+
 winget comes with App Installer; update that from the Microsoft Store if
 `winget --version` fails. Install mise, chezmoi, Git and PowerShell 7:
 
