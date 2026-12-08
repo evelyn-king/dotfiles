@@ -279,10 +279,14 @@ winget install --id Microsoft.PowerShell
 
 Use a mise release at least as new as the pin in `.chezmoidata/versions.yaml`.
 Open a new shell and confirm that both `mise --version` and `chezmoi --version`
-work before the first apply. The apply stops if `mise` is not on `PATH`, and a
-winget install does not always put it there. If it is missing, add the folder
-that holds `mise.exe`, under
-`%LOCALAPPDATA%\Microsoft\WinGet\Packages\jdx.mise_*`, to your user `PATH`.
+work before the first apply. The apply stops if `mise` is not on `PATH`. A
+`winget upgrade` can remove mise's command link without restoring it. If that
+happens, add this folder under **Edit environment variables for your account** >
+**Path**, then open a new terminal:
+
+```text
+%LOCALAPPDATA%\Microsoft\WinGet\Packages\jdx.mise_Microsoft.Winget.Source_8wekyb3d8bbwe\mise\bin
+```
 
 chezmoi runs the `.ps1` hooks with `pwsh`, falling back to `powershell`. Allow
 local scripts for your account, in each edition you use:
