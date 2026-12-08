@@ -169,10 +169,6 @@ url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1
 checksum = "sha256:59946bbb55612b3c77f1facabda2173fcd7b48fe9131e8a111a77702215e8fc2"
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-arm.tar.gz"
 
-[tools.gcloud."platforms.windows-x64"]
-checksum = "sha256:9612ee5a32a13e917fda84a0dce8028264c3fec1e8ca2738d1d43c312c675332"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-windows-x86_64-bundled-python.zip"
-
 [[tools.gh]]
 version = "2.106.1"
 backend = "aqua:cli/cli"

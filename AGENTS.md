@@ -43,7 +43,9 @@
   dependency; mise owns the development interpreter. The 1Password CLI is
   split by host instead: Omarchy's `1password-cli` package owns `op` there, so
   `conf.d/16-1password-cli.toml` is ignored on Omarchy and the mise install
-  hook disables and removes it; mise owns `op` everywhere else.
+  hook disables and removes it; mise owns `op` everywhere else. `gcloud` is split the
+  same way: winget owns it on native Windows, where mise's archive needs
+  Developer Mode to extract, and mise owns it everywhere else.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
   `~/.local/bin` on every POSIX host; mise on native Windows is not pinned. Other

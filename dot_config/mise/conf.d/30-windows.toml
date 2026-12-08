@@ -10,6 +10,7 @@
 [bootstrap.packages]
 "winget:Git.Git" = "latest"
 "winget:GitHub.GitLFS" = "latest"
+"winget:Google.CloudSDK" = "latest"
 "winget:GnuPG.Gpg4win" = "latest"
 "winget:twpayne.chezmoi" = "latest"
 "winget:Starship.Starship" = "latest"
