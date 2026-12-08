@@ -288,8 +288,8 @@ happens, add this folder under **Edit environment variables for your account** >
 %LOCALAPPDATA%\Microsoft\WinGet\Packages\jdx.mise_Microsoft.Winget.Source_8wekyb3d8bbwe\mise\bin
 ```
 
-chezmoi runs the `.ps1` hooks with `pwsh`, falling back to `powershell`. Allow
-local scripts for your account, in each edition you use:
+chezmoi runs the `.ps1` hooks with `powershell` or `pwsh`, depending on what it
+finds. Allow local scripts for your account, in each edition you use:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
