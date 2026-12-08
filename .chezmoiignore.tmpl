@@ -16,9 +16,13 @@ homebrew
 # $HOME gives the two copies a way to diverge and leaves `chezmoi status`
 # permanently dirty, so the source tree keeps the only copy and the locked mise
 # commands point at it with MISE_CONFIG_DIR. Interactive mise still needs a lock
-# at ~/.config/mise to find locked pipx installs, so
-# run_after_mise-lock-link.sh links it to the source copy instead.
+# to find locked pipx installs: on POSIX hosts run_after_mise-lock-link.sh links
+# ~/.config/mise/mise.lock to the source copy, and Windows points MISE_CONFIG_DIR
+# at the source tree instead.
 .config/mise/mise.lock
+# `mise use -g` and `mise settings set` write this into MISE_CONFIG_DIR, which is
+# the source tree on Windows. Never deploy it to any host.
+.config/mise/config.toml
 
 {{- if not $ubuntu }}
 05-bootstrap-ubuntu.sh
@@ -60,16 +64,36 @@ theme-refresh.ps1
 # Windows-only app settings, such as Rex's under %AppData% and %LocalAppData%.
 AppData
 AppData/**
+# chezmoi runs a .ps1 script directly, which fails with `exec format error`
+# elsewhere, so every Windows script belongs here along with its targets.
+05-bootstrap-windows.ps1
+mise-install.ps1
+setup-powershell-profile.ps1
+setup-windows-terminal-settings.ps1
+windows-user-env.ps1
+.config/powershell
+.config/powershell/**
+.config/windows-terminal
+.config/windows-terminal/**
+.config/mise/conf.d/30-windows.toml
+.config/nvim/lua/plugins/theme_windows.lua
+.wslconfig
 {{- end }}
 
 {{- if eq .chezmoi.os "windows" }}
+# MISE_CONFIG_DIR points at the source tree here (see
+# run_onchange_after_windows-user-env.ps1.tmpl), so a second copy in $HOME would
+# only go stale.
+.config/mise
+.config/mise/**
+# A symlink, which needs Developer Mode. theme_windows.lua stands in for it.
+.config/nvim/lua/plugins/theme.lua
 # Rex on Windows reads %AppData%\rex\init.lua, rendered from the same source.
 .config/rex/**
 # chezmoi cannot execute a bash/sh target on native Windows: there is no
 # associated interpreter, so the script fails to fork/exec outright rather
-# than just misbehaving. mise-install.sh and mise-lock-link.sh have PowerShell
-# counterparts, run_onchange_after_mise-install.ps1.tmpl and
-# run_after_mise-lock-link.ps1.tmpl; see AGENTS.md.
+# than just misbehaving. mise-install.sh has a PowerShell counterpart,
+# run_onchange_after_mise-install.ps1.tmpl; see AGENTS.md.
 00-install-mise.sh
 dotfiles-doctor-reminder.sh
 mise-install.sh

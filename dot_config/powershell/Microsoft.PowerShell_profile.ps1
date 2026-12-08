@@ -1,6 +1,7 @@
 # Use the chezmoi-managed configs while keeping native Windows data/cache paths.
+# run_onchange_after_windows-user-env.ps1.tmpl persists these for GUI apps too,
+# along with MISE_CONFIG_DIR, which points mise at the chezmoi source tree.
 $env:XDG_CONFIG_HOME = Join-Path $HOME '.config'
-$env:MISE_CONFIG_DIR = Join-Path $env:XDG_CONFIG_HOME 'mise'
 $env:STARSHIP_CONFIG = Join-Path $env:XDG_CONFIG_HOME 'starship.toml'
 $env:ATUIN_CONFIG_DIR = Join-Path $env:XDG_CONFIG_HOME 'atuin'
 $env:EDITOR = 'nvim'
