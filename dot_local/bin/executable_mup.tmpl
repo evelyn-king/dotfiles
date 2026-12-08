@@ -11,9 +11,9 @@
 # Scoping a run to its own host is what makes it destructive, because `mise lock`
 # prunes whatever that run did not resolve, taking the other platforms' artifacts
 # with it. All supported hosts declare the same tools, so any one can refresh the
-# lock the others install from. Native Windows (the `windows` branch) has its own
-# copy of this script as a function in its PowerShell profile; keep the platform
-# lists in step.
+# lock the others install from. Native Windows has its own copy of this script as
+# a function in dot_config/powershell/Microsoft.PowerShell_profile.ps1; keep the
+# platform lists in step.
 set -euo pipefail
 
 mise="$HOME/.local/bin/mise"

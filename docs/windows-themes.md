@@ -21,9 +21,13 @@ theme remove <name>        # one you installed
 | Windows Terminal | Writes the palette as the `Omarchy` scheme into a JSON fragment under `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Omarchy\`. The managed `settings.json` selects that scheme in `profiles.defaults`. |
 | Rex | Writes the palette to `%LOCALAPPDATA%\Superlogical\Rex\palettes\omarchy.ini`. The managed `config.ini` selects `omarchy` for both light and dark mode. |
 | Everything in the terminal | Starship, PSReadLine, fzf, eza, lazygit and bat (`BAT_THEME=ansi`) use ANSI colours, so they follow the scheme. |
-| Neovim | `lua/plugins/theme.lua` loads the theme's `neovim.lua`, or one rendered from Omarchy's template for themes without one. Takes effect in new Neovim sessions. |
+| Neovim | `lua/plugins/theme_windows.lua` loads the theme's `neovim.lua`, or one rendered from Omarchy's template for themes without one. Takes effect in new Neovim sessions. |
 | Windows | Dark or light mode from the theme's `mode`, the accent colour from `accent`, and the wallpaper. WebP wallpapers are converted to JPEG in `~/.cache/omarchy/backgrounds`. |
 | VS Code | For themes with a `vscode.json`: installs the named extension and sets `workbench.colorTheme`. |
+
+Elsewhere `lua/plugins/theme.lua` is a symlink and lazy.nvim reloads when its
+target changes. Windows uses a regular file instead, to avoid needing Developer
+Mode, so a running Neovim may need a restart after `theme set`.
 
 `theme` returns once the Windows Terminal and Neovim files are written. The
 Windows and VS Code rows are applied a few seconds later by a hidden

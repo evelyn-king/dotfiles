@@ -71,8 +71,13 @@ including when Documents is redirected to OneDrive.
 The profile selects the managed configs under `~/.config`, sets Neovim as the
 editor, and activates mise, Starship, zoxide (`cd`), and Atuin when installed.
 Atuin uses PSReadLine for history capture and Ctrl-R / UpArrow search. Tool data
-and caches retain their native Windows locations. This activates installed mise
-tools; automated Windows installation of the shared tool set is still pending.
+and caches retain their native Windows locations.
+
+`run_onchange_after_windows-user-env.ps1.tmpl` persists `XDG_CONFIG_HOME`,
+`STARSHIP_CONFIG`, `ATUIN_CONFIG_DIR`, `EDITOR` and `VISUAL` as user variables,
+so programs started outside a shell see them too. It also persists
+`MISE_CONFIG_DIR`, pointing at `dot_config/mise` in the source tree; the profile
+leaves that one alone. Open a new terminal after the first apply.
 
 Windows PowerShell 5.1 refreshes mise at the prompt instead of on directory
 changes. Hook syntax follows the upstream [mise](https://mise.jdx.dev/cli/activate.html),

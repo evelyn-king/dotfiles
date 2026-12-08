@@ -9,8 +9,8 @@
   lists them and they are never applied to `$HOME`.
 
 ## Branching
-- Keep macOS/Linux configs on `main`.
-- Use the separate `windows` branch for native Windows history.
+- `main` holds every platform, native Windows included. Skip a file on the hosts
+  that cannot use it in `.chezmoiignore.tmpl`; do not keep a platform branch.
 
 ## Commands
 - `chezmoi apply` applies the dotfiles from the configured source tree.
@@ -46,8 +46,9 @@
   hook disables and removes it; mise owns `op` everywhere else.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
-  `~/.local/bin` on every host. Other hooks call `$HOME/.local/bin/mise` by path.
-  Do not add mise to the Brewfile or the Omarchy package list.
+  `~/.local/bin` on every POSIX host; mise on native Windows is not pinned. Other
+  POSIX hooks call `$HOME/.local/bin/mise` by path. Do not add mise to the
+  Brewfile or the Omarchy package list.
 - Ubuntu support targets 26.04 x86_64 headless hosts. Keep distribution
   detection in `.chezmoitemplates/ubuntu-detect.tmpl`. The Ubuntu before-hook
   applies native files/packages, including its APT recommendation policy; the
@@ -57,16 +58,16 @@
 - `dot_config/mise/mise.lock` and `homebrew/Brewfile` are repo content. Never
   apply them to `$HOME`; mise rewrites its lock in place and a second copy
   diverges. `brew-switch` reads the Brewfile from the source tree.
-  `run_after_mise-lock-link.sh.tmpl` symlinks `~/.config/mise/mise.lock` to the
-  source lock: without it, interactive mise cannot find the `~uv~<hash>`
-  installs of locked pipx tools and reinstalls them on every run.
+  On POSIX hosts `run_after_mise-lock-link.sh.tmpl` symlinks
+  `~/.config/mise/mise.lock` to the source lock: without it, interactive mise
+  cannot find the `~uv~<hash>` installs of locked pipx tools and reinstalls them on every run.
 - The docs under `docs/package-lists/` explain ownership rules and manual steps.
   The declarations themselves are the package list. Do not copy package names,
   versions or counts into the docs, where they go stale.
 - `mise.lock` covers `linux-x64`, `macos-arm64` and
   `windows-x64`. `mup` exists twice, in `dot_local/bin/executable_mup.tmpl` and
-  in the PowerShell profile on the `windows` branch; keep their `--platform`
-  lists identical, since `mise lock` prunes any platform a run omits.
+  in `dot_config/powershell/Microsoft.PowerShell_profile.ps1`; keep their
+  `--platform` lists identical, since `mise lock` prunes any platform a run omits.
 - Native Windows packages belong in `[bootstrap.packages]` in
   `dot_config/mise/conf.d/30-windows.toml`, using mise's `winget:` backend.
 - Native Windows has no interpreter for a bash/sh `run_` script, so chezmoi
@@ -74,10 +75,17 @@
   excludes the shared scripts that assume a POSIX host under its
   `eq .chezmoi.os "windows"` block. Give such a script a `.ps1` counterpart
   rather than removing the exclusion, as `run_onchange_after_mise-install.ps1.tmpl`
-  does for the mise tools install and `run_after_mise-lock-link.ps1.tmpl` does
-  for the lock link. The Windows link is a real symbolic link, which needs
-  Developer Mode; never fall back to a hard link or copy, since mise replaces
-  the lock on every write.
+  does for the mise tools install. Skip Windows-only scripts and targets on
+  every other host: chezmoi cannot run a `.ps1` script there.
+- Native Windows must work without Developer Mode, so create no symlinks there:
+  no `symlink_` targets, `mklink` without `/J`, or
+  `New-Item -ItemType SymbolicLink`. Never hard-link a file mise rewrites, since
+  mise replaces it on every write. There is no lock link on Windows. Instead,
+  `run_onchange_after_windows-user-env.ps1.tmpl` persists `MISE_CONFIG_DIR` as a
+  user variable pointing at `dot_config/mise` in the source tree, and
+  `.config/mise` is skipped there. `mise use -g` and `mise settings set` then
+  write `dot_config/mise/config.toml`, which is gitignored and chezmoi-ignored;
+  put lasting changes in `conf.d/`.
 - The Windows theme switcher is `dot_config/omarchy-windows/theme.ps1`, a port
   of Omarchy's theme commands that reads Omarchy's theme format. Keep its
   colour resolution in step with Omarchy's `omarchy-theme-color`. Pin the
@@ -118,5 +126,4 @@
 - This personal repo retains employer addresses in older commit metadata. Do not
   add employer hostnames, addresses, private signing keys or internal paths to
   the current tree or new commits.
-- Put native Windows changes on the `windows` branch.
 - Keep `dot_config/nvim/lazy-lock.json` untracked; it is per-machine.

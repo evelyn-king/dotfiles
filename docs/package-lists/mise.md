@@ -1,15 +1,16 @@
 # mise tool list
 
 mise installs the same language runtimes and user-level CLI tools on macOS,
-Omarchy, and Ubuntu. The plain TOML files in
+Omarchy, Ubuntu, and native Windows. The plain TOML files in
 [`dot_config/mise/conf.d/`](../../dot_config/mise/conf.d/) declare tool versions
 under `[tools]`. Read those files for the lists. Ubuntu also has native package
 declarations under `[bootstrap.packages]`; those are applied through APT.
 
 The source files must remain plain TOML. Installation and locking read them
 directly through `MISE_CONFIG_DIR`, without chezmoi rendering. Chezmoi applies
-the shared declarations to every host and the Ubuntu native declaration file
-only to Ubuntu.
+the shared declarations to every POSIX host and the Ubuntu native declaration
+file only to Ubuntu. Native Windows gets no copy; mise there reads the source
+tree, including the winget packages in `conf.d/30-windows.toml`.
 
 Most tools carry exact pins. The coding agents, `gh` and `usage` track `latest`
 by design, and Rust tracks the stable release channel. On every supported host,
@@ -19,13 +20,20 @@ declarations to reviewable versions and checksums for `linux-x64`,
 The Rust entry stays `stable`, and rustup resolves that channel when mise
 installs or updates it.
 
-The lock is never copied into `$HOME`. An apply symlinks
+The lock is never copied into `$HOME`. On POSIX hosts an apply symlinks
 `~/.config/mise/mise.lock` to the source copy instead, because mise names locked
 pipx installs after their `uv.lock` sidecar. Without that link, interactive
 `mise` cannot find them, reports them missing and reinstalls them each time
 they run. With `lockfile = true`, the link also makes interactive shells resolve
 floating declarations to the locked versions, the same ones the apply hook and
 `mup` install.
+
+Native Windows has no link, because creating a symlink there needs Developer
+Mode. `run_onchange_after_windows-user-env.ps1.tmpl` instead persists
+`MISE_CONFIG_DIR` as a user variable pointing at `dot_config/mise` in the source
+tree, so interactive mise reads the declarations and lock in place. Chezmoi
+skips `~/.config/mise` there. A process started before the first apply does not
+have the variable until it restarts.
 
 The shared `lockfile_platforms` setting limits automatic locking and plain
 `mise lock` to those targets. `mup` also passes explicit platform flags.
@@ -83,10 +91,15 @@ different stock release still needs review; the migration never deletes a file
 based on its location alone. Check the effective selection afterwards with
 `mise ls --current` and `mise which <command>`.
 
+On native Windows, `mise use -g` and `mise settings set` write into the source
+tree, as `dot_config/mise/config.toml`. Git and chezmoi both ignore that file,
+so it reaches no other host, but it still outranks `conf.d/` on that machine.
+Move anything worth keeping into `conf.d/` and delete it.
+
 ## Installation and updates
 
-`run_onchange_after_mise-install.sh.tmpl` (and its native Windows counterpart on
-the `windows` branch, `run_onchange_after_mise-install.ps1.tmpl`) hashes every
+`run_onchange_after_mise-install.sh.tmpl` (and its native Windows counterpart,
+`run_onchange_after_mise-install.ps1.tmpl`) hashes every
 managed `conf.d/*.toml` filename and body, plus the shared lock. Adding,
 editing, or removing a configuration file retriggers installation. It invokes
 only the tools phase of `mise bootstrap --locked`; chezmoi owns dotfiles and
@@ -119,11 +132,11 @@ then installs what the lock holds for that machine. Refreshing the lock is
 deliberately not a per-machine job. `mise lock` prunes the entries a run does
 not resolve, so a host-scoped refresh drops the other platforms' artifacts for
 every tool it moves, and a Linux-scoped one deletes the macOS- and Windows-only
-records outright. On native Windows (the `windows` branch), `mup` is a
+records outright. On native Windows, `mup` is a
 PowerShell function in the managed profile with the same platform list. Review
 and commit the resulting `dot_config/mise/mise.lock` change.
 
-`mup` does not update the mise binary. Every host runs the same upstream
+`mup` does not update the mise binary. Every POSIX host runs the same upstream
 release, pinned by version and per-platform tarball checksum under `mise` in
 [`.chezmoidata/versions.yaml`](../../.chezmoidata/versions.yaml).
 `run_before_00-install-mise.sh.tmpl` runs before every other hook on each
@@ -136,7 +149,8 @@ call `~/.local/bin/mise` by path.
 To update mise, change the version and both checksums, taking the checksums
 from the release's `SHASUMS256.txt`. Then apply on each host, and after that
 run `mup`. The tool installation hook also reruns when the pin changes. A shared version
-means a lock refresh gives the same result whichever host runs it.
+means a lock refresh gives the same result whichever host runs it. Native Windows
+is not pinned; winget owns mise there, so keep it at the pinned release or newer.
 
 Omarchy's `mise-bin` package stays installed, because Omarchy's own scripts
 call mise. `omarchy update` keeps upgrading it, but `~/.local/bin` precedes
