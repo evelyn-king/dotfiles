@@ -67,6 +67,23 @@
   `windows-x64`. `mup` exists twice, in `dot_local/bin/executable_mup.tmpl` and
   in the PowerShell profile on the `windows` branch; keep their `--platform`
   lists identical, since `mise lock` prunes any platform a run omits.
+- Native Windows packages belong in `[bootstrap.packages]` in
+  `dot_config/mise/conf.d/30-windows.toml`, using mise's `winget:` backend.
+- Native Windows has no interpreter for a bash/sh `run_` script, so chezmoi
+  fails to fork/exec one outright rather than just misbehaving. `.chezmoiignore.tmpl`
+  excludes the shared scripts that assume a POSIX host under its
+  `eq .chezmoi.os "windows"` block. Give such a script a `.ps1` counterpart
+  rather than removing the exclusion, as `run_onchange_after_mise-install.ps1.tmpl`
+  does for the mise tools install and `run_after_mise-lock-link.ps1.tmpl` does
+  for the lock link. The Windows link is a real symbolic link, which needs
+  Developer Mode; never fall back to a hard link or copy, since mise replaces
+  the lock on every write.
+- The Windows theme switcher is `dot_config/omarchy-windows/theme.ps1`, a port
+  of Omarchy's theme commands that reads Omarchy's theme format. Keep its
+  colour resolution in step with Omarchy's `omarchy-theme-color`. Pin the
+  stock themes with `omarchy.url` in `.chezmoidata/versions.yaml`; never
+  let the themes external apply outside Windows, where
+  `~/.local/share/omarchy` is Omarchy itself. See docs/windows-themes.md.
 
 ## Testing
 - `python3 .chezmoitemplates/test_git_rewrite_policy.py` covers the agent git
