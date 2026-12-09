@@ -87,6 +87,16 @@ changes. Hook syntax follows the upstream [mise](https://mise.jdx.dev/cli/activa
 Open a fresh session of either edition after applying. The Windows Terminal
 profile selection controls which edition launches.
 
+## mise configuration
+
+`shell-env.sh` exports `MISE_CONFIG_DIR`, pointing at `dot_config/mise` in the
+chezmoi source tree. Interactive mise, its shims and remote commands therefore
+read the same declarations and lock as the apply hooks and `mup`. On Omarchy it
+also exports `MISE_DISABLE_TOOLS=aqua:1password/cli`, and a uwsm session file
+gives the desktop both values. Native Windows persists `MISE_CONFIG_DIR` as a
+user variable instead, as described above. See
+[mise tools](package-lists/mise.md).
+
 ## Why PATH is built twice
 
 Interactive shells build PATH in the rc file. macOS runs `path_helper` from

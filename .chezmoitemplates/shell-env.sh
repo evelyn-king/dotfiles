@@ -20,6 +20,19 @@ export XDG_STATE_HOME="$HOME/.local/state"
 # there would always be false.
 export GOPATH="$XDG_DATA_HOME/go"
 
+# mise reads its declarations, the shared lock and the uv sidecars straight from
+# the chezmoi source tree, the same files the apply hooks and `mup` use. A copy
+# in ~/.config/mise with the lock symlinked in let interactive writes, such as
+# the `mise up` that `omarchy update` runs, rewrite the shared lock from a
+# different config: they dropped tools other hosts need and moved the sidecars.
+# Omarchy's desktop session gets the same values from
+# ~/.config/uwsm/env.d/50-dotfiles-mise. See docs/package-lists/mise.md.
+export MISE_CONFIG_DIR={{ joinPath .chezmoi.sourceDir "dot_config/mise" | quote }}
+{{- if includeTemplate "omarchy-detect.tmpl" . }}
+# Omarchy's 1password-cli package owns `op`; see conf.d/16-1password-cli.toml.
+export MISE_DISABLE_TOOLS=aqua:1password/cli
+{{- end }}
+
 # Preserve a valid inherited locale. macOS returns success from `locale
 # charmap` even for an unknown name, so it must check the system's admitted
 # list. glibc reports an unknown locale correctly through the charmap probe.

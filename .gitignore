@@ -1,6 +1,6 @@
 dot_config/nvim/lazy-lock.json
 __pycache__/
 /nvim.log
-# Written by `mise use -g` / `mise settings set` when MISE_CONFIG_DIR is the
-# source tree, as on Windows.
+# Written by `mise use -g` / `mise settings set`, because MISE_CONFIG_DIR is the
+# source tree on every host.
 dot_config/mise/config.toml
