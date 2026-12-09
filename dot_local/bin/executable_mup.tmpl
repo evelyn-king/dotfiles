@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# The coding agents in ~/.config/mise/conf.d/10-dotfiles.toml sit at "latest",
+# The coding agents in dot_config/mise/conf.d/10-dotfiles.toml sit at "latest",
 # but `mise upgrade` skips global config, so `mup` is what moves them. The
 # new-release cooldown is waived for those agents by minimum_release_age_excludes
 # in that file, so the lock and the install agree on which versions exist.
@@ -11,13 +11,28 @@
 # Scoping a run to its own host is what makes it destructive, because `mise lock`
 # prunes whatever that run did not resolve, taking the other platforms' artifacts
 # with it. All supported hosts declare the same tools, so any one can refresh the
-# lock the others install from. Native Windows (the `windows` branch) has its own
-# copy of this script as a function in its PowerShell profile; keep the platform
-# lists in step.
+# lock the others install from. Native Windows has its own copy of this script as
+# a function in dot_config/powershell/Microsoft.PowerShell_profile.ps1; keep the
+# platform lists in step.
 set -euo pipefail
+
+{{- $omarchy := includeTemplate "omarchy-detect.tmpl" . }}
 
 mise="$HOME/.local/bin/mise"
 export MISE_CONFIG_DIR={{ printf "%s/dot_config/mise" .chezmoi.sourceDir | quote }}
+{{- if $omarchy }}
+# Omarchy's 1password-cli package owns `op`, so the install below skips the mise
+# copy. The lock run still keeps op's entry: mise locks disabled tools.
+export MISE_DISABLE_TOOLS=aqua:1password/cli
+{{- end }}
+
+# `mise use -g` and `mise settings set` write config.toml into MISE_CONFIG_DIR,
+# which is the source tree. Locking with it present would put its tools in the
+# lock every host installs from.
+if [ -e "$MISE_CONFIG_DIR/config.toml" ]; then
+  echo "mup: $MISE_CONFIG_DIR/config.toml exists, probably from \`mise use -g\`. Move what you want to keep into conf.d/ and delete it, then run mup again." >&2
+  exit 1
+fi
 
 # Omarchy 4.5 ships /etc/mise/conf.d with dozens of extra tools. `lock --global`
 # would resolve them for every platform and fail on artifacts some lack, so the

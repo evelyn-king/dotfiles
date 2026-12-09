@@ -12,8 +12,8 @@ Dotfiles managed directly with `chezmoi`.
 
 ## Supported platforms
 
-Apple Silicon macOS, Omarchy 4 on x86_64 and aarch64 (Asahi) Linux, and Ubuntu
-26.04 on x86_64 headless development hosts. Native Windows lives on the separate `windows` branch.
+Apple Silicon macOS, Omarchy 4 on x86_64 and aarch64 (Asahi) Linux, Ubuntu
+26.04 on x86_64 headless development hosts, and native Windows on x64.
 
 ## Cold start
 
@@ -51,10 +51,11 @@ Package ownership depends on the host.
 | Apple Silicon macOS | Homebrew, declared in `homebrew/Brewfile` | Homebrew casks and App Store apps | mise |
 | Omarchy 4 x86_64 / aarch64 | pacman and the AUR, via Omarchy | Omarchy | mise |
 | Ubuntu 26.04 x86_64 | APT, via mise bootstrap | Headless | mise |
+| Native Windows x64 | winget, via mise bootstrap | winget | mise |
 
-mise installs the shared versioned tools on every supported host. Linux apply
-hooks also restore missing native packages without removing packages installed
-by hand. See [macOS packages](docs/package-lists/macos.md),
+mise installs the shared versioned tools on every supported host. Linux and
+Windows apply hooks also restore missing native packages without removing
+packages installed by hand. See [macOS packages](docs/package-lists/macos.md),
 [Omarchy packages](docs/package-lists/omarchy-linux.md), and
 [Ubuntu packages](docs/package-lists/ubuntu-linux.md) for native package
 ownership, and [mise tools](docs/package-lists/mise.md) for versioned tools.
@@ -117,7 +118,9 @@ whatever Ghostty is set to and never drift from it. Claude Code stays on `auto`,
 and OpenCode's TUI stays on `system` in its separate `tui.json`.
 
 Omarchy's theme switcher changes the desktop chrome it owns and nothing in this
-repo.
+repo. Native Windows is the exception to Gruvbox everywhere: its `theme` command
+switches terminal, editor and desktop colours. See
+[docs/windows-themes.md](docs/windows-themes.md).
 
 The palette, for hand-editing a theme file:
 
@@ -148,8 +151,8 @@ adapters. The tests record both blocked commands and known advisory limits.
 
 ## Branches
 
-- `main` contains the macOS/Linux chezmoi source tree at the repo root
-- native Windows history lives on the separate `windows` branch
+`main` contains the chezmoi source tree for every supported platform at the repo
+root. `.chezmoiignore.tmpl` skips what a host cannot use.
 
 ## Remote Jupyter
 

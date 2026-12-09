@@ -1,0 +1,40 @@
+# Persist the variables that GUI-launched programs need as user variables, which
+# takes no elevation. The PowerShell profile cannot reach those processes.
+#
+# MISE_CONFIG_DIR points mise at the chezmoi source tree, so interactive mise
+# reads the committed lock without a symlink (which needs Developer Mode) or a
+# copy (which mise would rewrite and let diverge).
+#
+# Never write PATH this way: SetEnvironmentVariable stores REG_SZ and loses
+# REG_EXPAND_SZ.
+
+$ErrorActionPreference = 'Stop'
+
+{{- $source := .chezmoi.sourceDir | replace "/" "\\" | replace "'" "''" }}
+{{- $config := joinPath .chezmoi.homeDir ".config" | replace "/" "\\" | replace "'" "''" }}
+
+$variables = [ordered]@{
+    MISE_CONFIG_DIR  = '{{ $source }}\dot_config\mise'
+    XDG_CONFIG_HOME  = '{{ $config }}'
+    STARSHIP_CONFIG  = '{{ $config }}\starship.toml'
+    ATUIN_CONFIG_DIR = '{{ $config }}\atuin'
+    EDITOR           = 'nvim'
+    VISUAL           = 'nvim'
+}
+
+foreach ($name in $variables.Keys) {
+    # Setting a user variable also broadcasts WM_SETTINGCHANGE, so programs
+    # Explorer starts from now on see it. Running ones do not.
+    [Environment]::SetEnvironmentVariable($name, $variables[$name], 'User')
+    Set-Item "env:$name" $variables[$name]
+}
+
+# chezmoi no longer manages ~\.config\mise on Windows and deletes nothing there.
+# A shell that predates the variables above would still read it.
+$old = Join-Path $HOME '.config\mise'
+$leftovers = @('mise.lock', 'config.toml') |
+    ForEach-Object { Join-Path $old $_ } |
+    Where-Object { Test-Path -LiteralPath $_ }
+if ($leftovers) {
+    [Console]::Error.WriteLine("windows-user-env: mise now reads $($variables.MISE_CONFIG_DIR). Review and remove: $($leftovers -join ', ')")
+}

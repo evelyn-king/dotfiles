@@ -32,6 +32,71 @@ Shell startup keeps an inherited locale only when the host supports it. Without
 one, Linux reads `/etc/locale.conf` and macOS reads the global `AppleLocale`
 preference, then both fall back to a portable UTF-8 locale.
 
+## Project environments
+
+mise owns automatic project environment activation. Add this to the project's
+`mise.toml` to activate an existing Python virtual environment:
+
+```toml
+[env]
+_.python.venv = ".venv"
+```
+
+Review the file, run `mise trust`, then verify with
+`mise exec -- python -c "import sys; print(sys.executable)"`. Create the environment
+first if it does not exist. This configuration works in the managed POSIX and
+PowerShell shells; see [mise's Python documentation](https://mise.jdx.dev/lang/python.html).
+
+For an existing micromamba environment, use
+`micromamba run -n <environment> <command>` (for example,
+`micromamba run -n analysis python`) or explicitly activate it in a shell with
+micromamba integration. The former automatic micromamba activation helper is
+retired; mise's Python venv directive does not replace conda activation scripts.
+
+The old `create_direnv_venv` and `create_direnv_micromamba` helpers and shell hooks
+have been removed. Existing project `.envrc` files are no longer evaluated;
+migrate any project-specific variables into `[env]` before deleting those files.
+Chezmoi removes the old `~/.direnvrc` only when it matches the previously managed
+contents; customized copies are preserved with a warning. Existing packages on
+other hosts need removal through their owning package manager (or a Nix rebuild);
+additive package bootstrap does not uninstall retired packages.
+
+## Native Windows PowerShell
+
+Edit `dot_config/powershell/Microsoft.PowerShell_profile.ps1` for native Windows
+startup. The profile setup hook asks both installed editions (`powershell.exe`
+and `pwsh.exe`) for their profile paths and copies the managed profile to each,
+including when Documents is redirected to OneDrive.
+
+The profile selects the managed configs under `~/.config`, sets Neovim as the
+editor, and activates mise, Starship, zoxide (`cd`), and Atuin when installed.
+Atuin uses PSReadLine for history capture and Ctrl-R / UpArrow search. Tool data
+and caches retain their native Windows locations.
+
+`run_onchange_after_windows-user-env.ps1.tmpl` persists `XDG_CONFIG_HOME`,
+`STARSHIP_CONFIG`, `ATUIN_CONFIG_DIR`, `EDITOR` and `VISUAL` as user variables,
+so programs started outside a shell see them too. It also persists
+`MISE_CONFIG_DIR`, pointing at `dot_config/mise` in the source tree; the profile
+leaves that one alone. Open a new terminal after the first apply.
+
+Windows PowerShell 5.1 refreshes mise at the prompt instead of on directory
+changes. Hook syntax follows the upstream [mise](https://mise.jdx.dev/cli/activate.html),
+[zoxide](https://github.com/ajeetdsouza/zoxide), and
+[Atuin](https://docs.atuin.sh/main/reference/init/) documentation.
+
+Open a fresh session of either edition after applying. The Windows Terminal
+profile selection controls which edition launches.
+
+## mise configuration
+
+`shell-env.sh` exports `MISE_CONFIG_DIR`, pointing at `dot_config/mise` in the
+chezmoi source tree. Interactive mise, its shims and remote commands therefore
+read the same declarations and lock as the apply hooks and `mup`. On Omarchy it
+also exports `MISE_DISABLE_TOOLS=aqua:1password/cli`, and a uwsm session file
+gives the desktop both values. Native Windows persists `MISE_CONFIG_DIR` as a
+user variable instead, as described above. See
+[mise tools](package-lists/mise.md).
+
 ## Why PATH is built twice
 
 Interactive shells build PATH in the rc file. macOS runs `path_helper` from

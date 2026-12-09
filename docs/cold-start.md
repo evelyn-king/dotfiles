@@ -8,8 +8,8 @@ that first command offline, copy a populated chezmoi cache from a machine you
 trust.
 
 The supported deployment targets are Apple Silicon macOS, Omarchy 4 on
-x86_64 and aarch64 Linux, and Ubuntu 26.04 x86_64 headless hosts. Native Windows lives on the
-`windows` branch.
+x86_64 and aarch64 Linux, Ubuntu 26.04 x86_64 headless hosts, and native Windows
+on x64.
 
 ## Apple Silicon macOS
 
@@ -261,6 +261,95 @@ The Jupyter launcher needs the [managed environments](jupyter.md) before it
 can start a notebook server. SSH keys and Git signing remain manual setup below.
 See [Ubuntu package ownership](package-lists/ubuntu-linux.md) for update behavior.
 
+## Native Windows
+
+Developer Mode is not required. The repository creates no symlinks on Windows,
+and none of the steps here need elevation apart from installers that ask for it
+and the one-time [ssh-agent setup](#ssh-keys).
+
+Smart App Control must be off, under **Windows Security** > **App & browser
+control**. It blocks unsigned binaries from loading, including DLLs in mise's
+Python and Neovim's bundled parsers, so Python tools fail with "An Application
+Control policy has blocked this file". Defender antivirus can stay on. Read the
+note on that page before turning it off: Windows may not let you turn it back on
+without a reset.
+
+winget comes with App Installer; update that from the Microsoft Store if
+`winget --version` fails. Install mise, chezmoi, Git and PowerShell 7:
+
+```powershell
+winget install --id jdx.mise
+winget install --id twpayne.chezmoi
+winget install --id Git.Git
+winget install --id Microsoft.PowerShell
+```
+
+Neovim's tree-sitter parsers need a C compiler, and Rust needs the same one to
+link. Install Microsoft's Build Tools with the C++ workload. It is several GB and
+asks for elevation:
+
+```powershell
+winget install --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+This is a manual step because the package list in `conf.d/30-windows.toml` cannot
+pass `--override`, and without it the install has no compiler.
+
+Use a mise release at least as new as the pin in `.chezmoidata/versions.yaml`.
+Open a new shell and confirm that both `mise --version` and `chezmoi --version`
+work before the first apply. The apply stops if `mise` is not on `PATH`. A
+`winget upgrade` can remove mise's command link without restoring it. If that
+happens, add this folder under **Edit environment variables for your account** >
+**Path**, then open a new terminal:
+
+```text
+%LOCALAPPDATA%\Microsoft\WinGet\Packages\jdx.mise_Microsoft.Winget.Source_8wekyb3d8bbwe\mise\bin
+```
+
+chezmoi runs the `.ps1` hooks with `powershell` or `pwsh`, depending on what it
+finds. Allow local scripts for your account, in each edition you use:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Initialize the source, inspect it, and run the first apply:
+
+```powershell
+chezmoi init https://github.com/evelyn-king/dotfiles.git
+chezmoi source-path
+chezmoi apply --dry-run --refresh-externals=never
+chezmoi apply
+```
+
+The first apply runs before the managed profile or any user variables exist, so
+the hooks set what they need for themselves. It restores the winget packages,
+installs the locked mise tools, copies the profile to both PowerShell editions,
+sets up Windows Terminal and the [theme](windows-themes.md), and persists
+`MISE_CONFIG_DIR`, `XDG_CONFIG_HOME`, `STARSHIP_CONFIG`, `ATUIN_CONFIG_DIR`,
+`EDITOR` and `VISUAL` as user variables.
+
+Close the terminal and open a new one, so it picks up the new `PATH` and
+variables, then apply again so path-sensitive templates see the installed tools:
+
+```powershell
+chezmoi apply
+chezmoi status --exclude=scripts
+chezmoi diff --exclude=scripts
+$env:MISE_CONFIG_DIR
+mise config ls
+mise doctor
+```
+
+`MISE_CONFIG_DIR` should name `dot_config\mise` in the source tree, and
+`mise config ls` should list the files there. Programs that were already running
+keep their old environment until restarted. The hook warns if
+`~\.config\mise` still holds a `mise.lock` or `config.toml` from an earlier
+setup; review those and remove them yourself. See
+[mise tools](package-lists/mise.md) for how Windows uses the source lock.
+
+Then set up [SSH keys](#ssh-keys).
+
 ## SSH keys
 
 Each host gets its own key. Nothing is copied between machines, so revoking a
@@ -286,9 +375,30 @@ agent, systemd sockets and password managers. Only when no agent answers does it
 fall back to `keychain --ignore-missing id_ed25519`, and that fallback loads
 exactly that name. A key called anything else is never picked up.
 
-keychain is installed on every supported host. On macOS launchd usually answers first,
+keychain is installed on supported POSIX hosts. On macOS launchd usually answers first,
 so keychain rarely runs. Store the passphrase there with
 `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
+
+On native Windows, use the Windows OpenSSH Authentication Agent service. Once
+per machine, run in an elevated PowerShell:
+
+```powershell
+Set-Service ssh-agent -StartupType Automatic
+Start-Service ssh-agent
+```
+
+Then add the key from your normal user PowerShell and enter its passphrase:
+
+```powershell
+& "$env:SystemRoot/System32/OpenSSH/ssh-add.exe" "$HOME/.ssh/id_ed25519"
+& "$env:SystemRoot/System32/OpenSSH/ssh-add.exe" -l
+```
+
+The native agent stores keys protected by your Windows account and makes them
+available across shell sessions and restarts. No per-shell `keychain` invocation
+is needed. The Windows Git configuration selects the system OpenSSH client so
+Git uses this same agent; Git's bundled SSH client may otherwise keep asking for
+the passphrase. Add any other keys explicitly with the same `ssh-add.exe`.
 
 `~/.ssh/config` and key material are not managed by this repository.
 
@@ -341,5 +451,6 @@ the first host that relies on them.
   against power loss on any platform.
 - Omarchy: a cold start at the current commit, and on physical displays GPU
   acceleration, scaling, rotation, docking and the single-window aspect limit.
+- Native Windows: a cold start from a fresh install.
 - Every platform: service and browser sign-in, real SSH agent forwarding, and
   GPG with pinentry.

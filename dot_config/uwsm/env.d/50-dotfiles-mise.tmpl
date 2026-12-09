@@ -1,0 +1,12 @@
+# Omarchy desktop session environment. uwsm sources this at login, so a change
+# takes effect at the next login, and a shell error here returns to the login
+# screen: keep it to plain exports.
+#
+# Programs started from the desktop never read the shell startup files. That
+# includes the `mise up` that `omarchy update` runs and anything reached through
+# the mise shims on the session PATH. Give them the values
+# .chezmoitemplates/shell-env.sh gives shells, so they read mise's declarations
+# and the shared lock from the source tree too.
+export MISE_CONFIG_DIR={{ joinPath .chezmoi.sourceDir "dot_config/mise" | quote }}
+# Omarchy's 1password-cli package owns `op`; see conf.d/16-1password-cli.toml.
+export MISE_DISABLE_TOOLS=aqua:1password/cli

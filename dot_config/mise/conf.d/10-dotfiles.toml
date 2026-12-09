@@ -71,7 +71,9 @@ pi = "latest"
 # whatever Arch last shipped, which trailed by 5.1.0 to 6.6.1 on usage and
 # 0.26.9 to 0.26.13 on tree-sitter. The system copies stay installed for
 # anything that calls them by absolute path.
-gcloud = "594.0.1"
+# Windows takes gcloud from winget (30-windows.toml): extracting this archive
+# there creates symlinks, which needs Developer Mode.
+gcloud = { version = "594.0.1", os = ["linux", "macos"] }
 gh = "latest"
 herdr = "0.9.5"
 jj = "0.48.0"

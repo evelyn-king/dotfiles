@@ -11,6 +11,11 @@ mise:
     linux-x64: 5f70c8b281b4b1d1a4e69c4e80ae9f41c3fe80c5adaf7078ea11411a43e2dd5d
     macos-arm64: 67b3b4ed4cbef2b67f077ca2f418886bc0ede86c88dcd606d8a7c3c908046b1a
 
+# Omarchy's stock themes and colour templates for the Windows theme switcher
+# (docs/windows-themes.md). Bump the commit to pick up new themes.
+omarchy:
+  url: https://github.com/basecamp/omarchy/archive/c5b4db77d68e7fbce5cf11120712ea322557e967.tar.gz
+
 plugins:
   vim:
     gruvbox:
