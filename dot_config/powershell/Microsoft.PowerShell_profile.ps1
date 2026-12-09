@@ -80,6 +80,14 @@ if ((Test-DotfilesCommand mise) -and (Test-DotfilesCommand chezmoi)) {
         $sourceDir = chezmoi source-path
         if ($LASTEXITCODE -ne 0 -or -not $sourceDir) { return }
 
+        # `mise use -g` writes config.toml into the source tree. Locking with it
+        # present would put its tools in the lock every host installs from.
+        $userConfig = Join-Path $sourceDir 'dot_config/mise/config.toml'
+        if (Test-Path -LiteralPath $userConfig) {
+            [Console]::Error.WriteLine("mup: $userConfig exists, probably from 'mise use -g'. Move what you want to keep into conf.d/ and delete it, then run mup again.")
+            return
+        }
+
         $previous = $env:MISE_CONFIG_DIR
         $previousSystem = $env:MISE_SYSTEM_CONFIG_DIR
         # Like the POSIX mup, the lock run sees only this repo's declarations,
