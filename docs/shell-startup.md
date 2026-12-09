@@ -32,6 +32,14 @@ Shell startup keeps an inherited locale only when the host supports it. Without
 one, Linux reads `/etc/locale.conf` and macOS reads the global `AppleLocale`
 preference, then both fall back to a portable UTF-8 locale.
 
+## mise configuration
+
+`shell-env.sh` exports `MISE_CONFIG_DIR`, pointing at `dot_config/mise` in the
+chezmoi source tree. Interactive mise, its shims and remote commands therefore
+read the same declarations and lock as the apply hooks and `mup`. On Omarchy it
+also exports `MISE_DISABLE_TOOLS=aqua:1password/cli`, and a uwsm session file
+gives the desktop both values. See [mise tools](package-lists/mise.md).
+
 ## Why PATH is built twice
 
 Interactive shells build PATH in the rc file. macOS runs `path_helper` from
