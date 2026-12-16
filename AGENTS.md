@@ -42,8 +42,10 @@
   mise's `[tools]` and a system package list. Native Python remains an OS
   dependency; mise owns the development interpreter. The 1Password CLI is
   split by host instead: Omarchy's `1password-cli` package owns `op` there, so
-  `conf.d/16-1password-cli.toml` is ignored on Omarchy and the mise install
-  hook disables and removes it; mise owns `op` everywhere else.
+  everything that sets `MISE_CONFIG_DIR` on Omarchy also sets
+  `MISE_DISABLE_TOOLS=aqua:1password/cli`, and the mise install hook removes
+  any mise copy; mise owns `op` everywhere else. The lock keeps `op` for every
+  platform.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
   `~/.local/bin` on every host. Other hooks call `$HOME/.local/bin/mise` by path.
@@ -57,9 +59,16 @@
 - `dot_config/mise/mise.lock` and `homebrew/Brewfile` are repo content. Never
   apply them to `$HOME`; mise rewrites its lock in place and a second copy
   diverges. `brew-switch` reads the Brewfile from the source tree.
-  `run_after_mise-lock-link.sh.tmpl` symlinks `~/.config/mise/mise.lock` to the
-  source lock: without it, interactive mise cannot find the `~uv~<hash>`
-  installs of locked pipx tools and reinstalls them on every run.
+- Every mise invocation reads `dot_config/mise` in the source tree. The hooks
+  and `mup` set `MISE_CONFIG_DIR` themselves, `.chezmoitemplates/shell-env.sh`
+  exports it for shells, and `dot_config/uwsm/env.d/50-dotfiles-mise.tmpl`
+  exports it for Omarchy's desktop session. Keep those in step. Chezmoi applies
+  no conf.d, lock or sidecars to `~/.config/mise`. Never copy or symlink the
+  lock into `$HOME`: interactive writes through such a link, such as the
+  `mise up` that `omarchy update` runs, rewrote the shared lock from a different
+  config, dropping tools and moving the sidecars to `.mise/locks/`.
+  `mise use -g` writes the gitignored `dot_config/mise/config.toml`; `mup` and
+  the install hook refuse to run while it exists.
 - The docs under `docs/package-lists/` explain ownership rules and manual steps.
   The declarations themselves are the package list. Do not copy package names,
   versions or counts into the docs, where they go stale.
@@ -77,6 +86,9 @@
   and runs it against a fake release in a temporary home, offline.
 - `python3 .chezmoitemplates/test_mise_untracked.py` renders `mise-untracked` and
   runs it against a fake mise and lock, offline.
+- `python3 .chezmoitemplates/test_migrate_retired_configs.py` renders the
+  retired-config migration and checks its `~/.config/mise` cleanup in a
+  temporary home, offline.
 - `python3 .chezmoitemplates/test_omarchy_services.py` renders the Omarchy
   service hook and runs it against fake `omarchy`, `tailscale` and system
   commands; it makes no system changes.

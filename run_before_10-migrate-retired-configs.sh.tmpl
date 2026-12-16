@@ -84,3 +84,51 @@ if [ -d "$packaged_skill" ] && [ -d "$skill_dir" ] && [ ! -L "$skill_dir" ]; the
     printf 'migration: preserving modified ~/.claude/skills/omarchy; Omarchy cannot link its skill there\n' >&2
   fi
 fi
+
+# mise used to read a chezmoi-applied copy of the conf.d files and uv sidecars
+# in ~/.config/mise, with the source lock symlinked in. Interactive writes
+# through that link rewrote the shared lock from the home copy's config. Shell
+# startup and the Omarchy session now point MISE_CONFIG_DIR at the source tree,
+# so retire the copy. Remove only what this repo put there: the link to its own
+# lock, conf.d files that still exist in the source, and pipx sidecar files.
+# Anything else is preserved with a warning, since mise no longer reads it.
+source_mise={{ joinPath .chezmoi.sourceDir "dot_config/mise" | quote }}
+home_mise="$destination/.config/mise"
+retired_mise=
+
+if [ -L "$home_mise/mise.lock" ] &&
+  [ "$(readlink "$home_mise/mise.lock")" = "$source_mise/mise.lock" ]; then
+  rm -f "$home_mise/mise.lock" && retired_mise=1
+fi
+
+if [ -d "$home_mise/conf.d" ] && [ ! -L "$home_mise/conf.d" ]; then
+  for copy in "$home_mise"/conf.d/*; do
+    [ -e "$copy" ] || [ -L "$copy" ] || continue
+    name=${copy##*/}
+    if [ -f "$copy" ] && [ ! -L "$copy" ] && [ -f "$source_mise/conf.d/$name" ]; then
+      rm -f "$copy" && retired_mise=1
+    else
+      printf 'migration: preserving ~/.config/mise/conf.d/%s; mise no longer reads ~/.config/mise, so move it into conf.d/ in the source or delete it\n' \
+        "$name" >&2
+    fi
+  done
+  rmdir "$home_mise/conf.d" 2>/dev/null || true
+fi
+
+if [ -d "$home_mise/locks" ] && [ ! -L "$home_mise/locks" ]; then
+  if [ -n "$(find "$home_mise/locks" -mindepth 3 -maxdepth 3 -type f -path "$home_mise/locks/pipx-*" \
+    \( -name pyproject.toml -o -name uv.lock \) -print)" ]; then
+    find "$home_mise/locks" -mindepth 3 -maxdepth 3 -type f -path "$home_mise/locks/pipx-*" \
+      \( -name pyproject.toml -o -name uv.lock \) -exec rm -f {} +
+    retired_mise=1
+  fi
+  find "$home_mise/locks" -depth -type d -empty -exec rmdir {} \; 2>/dev/null || true
+  if [ -e "$home_mise/locks" ]; then
+    printf 'migration: preserving unrecognized files under ~/.config/mise/locks; mise no longer reads them\n' >&2
+  fi
+fi
+
+if [ -n "$retired_mise" ]; then
+  printf 'migration: retired the ~/.config/mise copy; mise now reads %s. Open a new shell, and on Omarchy log out and back in.\n' \
+    "$source_mise"
+fi

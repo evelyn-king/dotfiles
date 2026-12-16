@@ -12,17 +12,23 @@ README.md
 .mailmap
 docs/**
 homebrew
-# mise rewrites its lock in place on every install. Applying a second copy to
-# $HOME gives the two copies a way to diverge and leaves `chezmoi status`
-# permanently dirty, so the source tree keeps the only copy and the locked mise
-# commands point at it with MISE_CONFIG_DIR. Interactive mise still needs a lock
-# at ~/.config/mise to find locked pipx installs, so
-# run_after_mise-lock-link.sh links it to the source copy instead.
+# Every mise invocation reads its declarations, lock and uv sidecars from the
+# source tree: shell startup and Omarchy's session export MISE_CONFIG_DIR, and
+# the hooks and `mup` set it themselves. A copy under ~/.config/mise would only
+# go stale, and a lock reached through it lets interactive mise rewrite the
+# shared lock from a different config. See docs/package-lists/mise.md.
+# micromamba-env.sh is not a mise config and is still applied.
+.config/mise/conf.d
+.config/mise/conf.d/**
+.config/mise/locks
+.config/mise/locks/**
 .config/mise/mise.lock
+# `mise use -g` and `mise settings set` write this into MISE_CONFIG_DIR, which is
+# the source tree. Never deploy it to any host.
+.config/mise/config.toml
 
 {{- if not $ubuntu }}
 05-bootstrap-ubuntu.sh
-.config/mise/conf.d/20-ubuntu.toml
 {{- else }}
 # Ubuntu is a headless deployment target.
 .config/ghostty/**
@@ -43,13 +49,10 @@ install-omarchy-packages.sh
 .config/btop/themes/current.theme
 # Hooks `omarchy theme set` and friends run.
 .config/omarchy/**
+# Desktop session environment, read by uwsm at login.
+.config/uwsm/**
 {{- end }}
 
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd/**
-{{- end }}
-
-{{- if $omarchy }}
-# Omarchy's 1password-cli package owns `op` there; see the file itself.
-.config/mise/conf.d/16-1password-cli.toml
 {{- end }}

@@ -142,7 +142,7 @@ The 1Password installer adds the app and its CLI, writes Chromium's extension
 policy when Chromium is installed, and opens the app. The `1password-cli`
 package owns `op` on Omarchy because its `/usr/bin/op` carries the setgid
 `onepassword-cli` group, which the desktop app requires before it unlocks the
-CLI. A mise copy would shadow it on `PATH` without that group, so mise skips
+CLI. A mise copy would shadow it on `PATH` without that group, so mise disables
 `op` on Omarchy; the mise package list explains the split. Turn on the app's
 CLI integration in its developer settings, then verify it:
 

@@ -8,8 +8,7 @@ declarations under `[bootstrap.packages]`; those are applied through APT.
 
 The source files must remain plain TOML. Installation and locking read them
 directly through `MISE_CONFIG_DIR`, without chezmoi rendering. Chezmoi applies
-the shared declarations to every host and the Ubuntu native declaration file
-only to Ubuntu.
+none of them to `$HOME`; every mise invocation reads them in the source tree.
 
 Most tools carry exact pins. The coding agents, `gh` and `usage` track `latest`
 by design, and Rust tracks the stable release channel. On every supported host,
@@ -19,13 +18,28 @@ declarations to reviewable versions and checksums for `linux-x64`,
 The Rust entry stays `stable`, and rustup resolves that channel when mise
 installs or updates it.
 
-The lock is never copied into `$HOME`. An apply symlinks
-`~/.config/mise/mise.lock` to the source copy instead, because mise names locked
-pipx installs after their `uv.lock` sidecar. Without that link, interactive
-`mise` cannot find them, reports them missing and reinstalls them each time
-they run. With `lockfile = true`, the link also makes interactive shells resolve
-floating declarations to the locked versions, the same ones the apply hook and
-`mup` install.
+Interactive mise reads the same files as the apply hooks and `mup`.
+[`shell-env.sh`](../../.chezmoitemplates/shell-env.sh) exports `MISE_CONFIG_DIR`
+pointing at `dot_config/mise` in the source tree, for every shell that reads a
+managed startup file, including remote SSH commands. On Omarchy,
+`~/.config/uwsm/env.d/50-dotfiles-mise` gives the desktop session the same
+value, so `omarchy update` and anything reached through the mise shims see it
+too. Log out and back in after the first apply that adds it. With
+`lockfile = true`, every shell resolves floating declarations to the locked
+versions, and locked pipx tools keep the install names their `uv.lock` sidecar
+gives them, so nothing reinstalls them.
+
+Nothing is copied or linked into `~/.config/mise` apart from
+`micromamba-env.sh`. Earlier versions applied the conf.d files there and
+symlinked the source lock in. A `mise up` through that link, which
+`omarchy update` runs, regenerated the shared lock from the home config. On
+Omarchy that config lacked the 1Password CLI, so the entry other hosts install
+from disappeared, and mise moved every uv sidecar path to `.mise/locks/`.
+`run_before_10-migrate-retired-configs.sh` removes the old link, the conf.d
+copies and the sidecar copies, and warns about anything else it finds there.
+A program that started before that cleanup, and has no `MISE_CONFIG_DIR`, sees
+no managed tools until it restarts. Cron jobs and systemd units read no shell
+startup file, so set the variable there yourself if they use mise.
 
 The shared `lockfile_platforms` setting limits automatic locking and plain
 `mise lock` to those targets. `mup` also passes explicit platform flags.
@@ -61,10 +75,12 @@ The 1Password CLI goes the other way. On Omarchy the `1password-cli` package
 owns `op`, because the 1Password desktop app unlocks the CLI only when the
 binary carries the setgid `onepassword-cli` group, which the package sets and a
 mise install cannot. Its declaration therefore sits alone in
-`conf.d/16-1password-cli.toml`. `.chezmoiignore` keeps that file out of
-`~/.config/mise` on Omarchy, and the install hook, which reads the source tree,
-sets `MISE_DISABLE_TOOLS` there and removes any mise copy left from before.
-macOS and Ubuntu keep the mise `op`, and the lock still covers every platform.
+`conf.d/16-1password-cli.toml`. On Omarchy, everything that sets
+`MISE_CONFIG_DIR` also sets `MISE_DISABLE_TOOLS=aqua:1password/cli`: shell
+startup, the uwsm session file, the install hook and `mup`. The install hook
+also removes any mise copy left from before. mise still locks a disabled tool,
+so a lock refresh on Omarchy keeps `op` for the other hosts. macOS and Ubuntu
+keep the mise `op`.
 
 Pixi is managed only by mise on every supported host. Do not add it to pacman or
 Homebrew package lists. `~/.pixi/bin` stays on PATH for tools installed through Pixi
@@ -72,7 +88,14 @@ itself.
 
 ## Conflicting mise configs
 
-`~/.config/mise/config.toml` outranks the managed `conf.d` file, and so does a
+`mise use -g` and `mise settings set` write `config.toml` into
+`MISE_CONFIG_DIR`, which is the source tree. Git and chezmoi both ignore
+`dot_config/mise/config.toml`, but it outranks `conf.d/` and its tools are not
+locked, so `mup` and the install hook stop while it exists. Move anything worth
+keeping into `conf.d/`, delete it, and run `mup`.
+
+`~/.config/mise/config.toml` outranks the managed `conf.d` file in a program
+without `MISE_CONFIG_DIR`, and so does a
 stray `conf.d/20-macos.toml`. `run_before_10-migrate-retired-configs.sh` removes
 either one when its contents match an audited version, and preserves and warns
 about anything else. The audited versions include the stock configuration
