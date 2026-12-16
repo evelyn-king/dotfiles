@@ -27,3 +27,7 @@ if ($LASTEXITCODE -ne 0) {
 $env:MISE_CONFIG_DIR = "{{ joinPath .chezmoi.sourceDir "dot_config/mise" }}"
 
 mise bootstrap packages apply --manager winget --yes
+if ($LASTEXITCODE -ne 0) {
+    [Console]::Error.WriteLine("dotfiles: winget package bootstrap failed (exit $LASTEXITCODE).")
+    exit $LASTEXITCODE
+}
