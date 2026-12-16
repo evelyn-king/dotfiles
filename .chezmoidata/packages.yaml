@@ -33,6 +33,7 @@ omarchyPackages:
     - ripgrep
     - sane-airscan
     - sccache
+    - shellcheck
     - simple-scan
     - starship
     - tailscale

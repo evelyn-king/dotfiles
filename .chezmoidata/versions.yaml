@@ -7,7 +7,6 @@
 mise:
   version: "2026.11.15"
   sha256:
-    linux-arm64: f69e0c172e312dc9c2a193d1e654f9853a2fa71d23b9ec0bbea066211c7de12a
     linux-x64: 5f70c8b281b4b1d1a4e69c4e80ae9f41c3fe80c5adaf7078ea11411a43e2dd5d
     macos-arm64: 67b3b4ed4cbef2b67f077ca2f418886bc0ede86c88dcd606d8a7c3c908046b1a
 
