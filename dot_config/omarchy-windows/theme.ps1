@@ -71,8 +71,10 @@ $StockTemplateAllowList = @('neovim.lua.tpl', 'btop.theme.tpl')
 
 # What a theme cloned from a git repo may not ship, as in omarchy-theme-set:
 # Neovim runs a theme's neovim.lua, and vscode.json names an extension to
-# install, so both are code rather than colour.
-$InstalledThemeDenied = @('alacritty.toml', 'foot.ini', 'ghostty.conf', 'kitty.conf', 'vscode.json')
+# install, so both are code rather than colour. Terminal configs can start
+# commands too: a windows-terminal.json fragment can add profiles that run
+# them, and rex.ini is Rex's whole config.
+$InstalledThemeDenied = @('alacritty.toml', 'foot.ini', 'ghostty.conf', 'kitty.conf', 'rex.ini', 'vscode.json', 'windows-terminal.json')
 
 $BackgroundExtensions = @('.jpg', '.jpeg', '.png', '.bmp', '.webp', '.gif')
 $Utf8 = New-Object System.Text.UTF8Encoding $false
