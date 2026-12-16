@@ -8,7 +8,7 @@ that first command offline, copy a populated chezmoi cache from a machine you
 trust.
 
 The supported deployment targets are Apple Silicon macOS, Omarchy 4 on
-x86_64 and aarch64 Linux, and Ubuntu 26.04 x86_64 headless hosts. Native Windows lives on the
+x86_64 Linux, and Ubuntu 26.04 x86_64 headless hosts. Native Windows lives on the
 `windows` branch.
 
 ## Apple Silicon macOS
@@ -18,14 +18,14 @@ prerequisites, Homebrew, the applies, the first-launch approvals, the SSH key
 and the final checks for a new Mac in one page, and links to the existing-Mac
 and nix-darwin procedures in [package-lists/macos.md](package-lists/macos.md).
 
-## Omarchy 4 x86_64 or aarch64
+## Omarchy 4 x86_64
 
 Start from a working Omarchy desktop. The package and shell hooks need the
-Omarchy 4 dispatcher, and the committed mise lock targets x86-64 and aarch64.
-Check both first:
+Omarchy 4 dispatcher, and the committed mise lock targets x86-64. Check both
+first:
 
 ```bash
-case "$(uname -m)" in x86_64|aarch64) ;; *) false ;; esac
+test "$(uname -m)" = x86_64
 command -v omarchy
 omarchy version
 omarchy update system-pkgs
