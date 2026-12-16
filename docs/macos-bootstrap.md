@@ -191,6 +191,6 @@ Otherwise the next `brew-switch` removes it. Declare runtimes and CLI tools in
   `mise use -g`. Move what you want to keep into `dot_config/mise/conf.d/`,
   delete the file, and apply again.
 
-This procedure has not yet been run end to end on a fresh Mac since the move
-from nix-darwin to the Brewfile. Note anything that differs, and update this
-page and the "Not yet validated" list in [cold-start.md](cold-start.md).
+This procedure was run end to end on a freshly installed Mac in December 2026,
+after the move from nix-darwin to the Brewfile. If a later run differs, update
+this page.

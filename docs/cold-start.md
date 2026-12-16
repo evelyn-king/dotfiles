@@ -252,7 +252,7 @@ return the host to unsigned commits.
 The procedures above passed in VMs, except where listed here. Check these on
 the first host that relies on them.
 
-- macOS: a fresh install since the move from nix-darwin to the Brewfile, the
+- macOS: the
   [existing-application adoption](package-lists/macos.md#adopt-existing-applications)
   on a disposable copy, and whether `dotfiles-doctor` reports undeclared and
   missing Homebrew packages.
