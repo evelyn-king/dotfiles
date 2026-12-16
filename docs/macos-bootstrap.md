@@ -71,6 +71,7 @@ The dry run shows what the apply would change. The apply then:
 
 ```bash
 "$HOME/.local/bin/brew-switch"
+sudo xcodebuild -license accept
 chezmoi apply
 ```
 
@@ -79,6 +80,9 @@ chezmoi apply
 declare. Xcode is one of those App Store apps, a multi-gigabyte download, so
 this step takes a while. It may ask for your password when a cask runs a
 `.pkg` installer.
+
+Accept the Xcode license before going on. Until you do, commands that go
+through Xcode's developer tools stop with a license error.
 
 Run the second `chezmoi apply` afterwards. Some templates resolve tool paths
 when they render, so they come out right only after the tools exist.
@@ -90,7 +94,6 @@ shell that uses the managed configuration.
 
 macOS needs a person to approve a few things once:
 
-- **Xcode:** launch it once and accept its license.
 - **AeroSpace:** open it, then in System Settings go to Privacy & Security >
   Accessibility, turn AeroSpace on, and restart it. The managed configuration
   starts it at every login after that.

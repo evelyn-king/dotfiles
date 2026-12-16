@@ -131,7 +131,8 @@ it adds noticeable time to the first `brew-switch`. It is separate from the
 Xcode Command Line Tools that the cold-start guide installs with
 `xcode-select --install`; those tools are the compiler and linker the rest of
 this configuration depends on, and installing Xcode does not remove the need for
-them. Launch Xcode once after it installs to accept its license.
+them. Accept its license once it installs, with
+`sudo xcodebuild -license accept`.
 
 Removing a `mas` entry does not uninstall the application, because `brew-switch`
 limits cleanup to formulae, casks and taps. Delete those by hand.
