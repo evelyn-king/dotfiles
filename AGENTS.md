@@ -123,7 +123,7 @@
   service hook and runs it against fake `omarchy`, `tailscale` and system
   commands; it makes no system changes.
 - `python3 .chezmoitemplates/test_mise_lock_workflow.py` checks that the nightly
-  lock workflow and `mup` run the same lock command.
+  lock workflow and both `mup`s run the same lock command.
 - For changes that affect installation, run
   `chezmoi apply --dry-run --refresh-externals=never` and verify the rendered
   dotfiles.
