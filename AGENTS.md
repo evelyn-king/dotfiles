@@ -76,6 +76,7 @@
   `windows-x64`. `mup` exists twice, in `dot_local/bin/executable_mup.tmpl` and
   in the PowerShell profile on the `windows` branch; keep their `--platform`
   lists identical, since `mise lock` prunes any platform a run omits.
+  `.github/workflows/mise-lock.yml` runs the same lock command nightly.
 
 ## Testing
 - `python3 .chezmoitemplates/test_git_rewrite_policy.py` covers the agent git
@@ -92,6 +93,8 @@
 - `python3 .chezmoitemplates/test_omarchy_services.py` renders the Omarchy
   service hook and runs it against fake `omarchy`, `tailscale` and system
   commands; it makes no system changes.
+- `python3 .chezmoitemplates/test_mise_lock_workflow.py` checks that the nightly
+  lock workflow and `mup` run the same lock command.
 - For changes that affect installation, run
   `chezmoi apply --dry-run --refresh-externals=never` and verify the rendered
   dotfiles.

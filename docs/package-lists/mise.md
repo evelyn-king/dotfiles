@@ -146,6 +146,11 @@ records outright. On native Windows (the `windows` branch), `mup` is a
 PowerShell function in the managed profile with the same platform list. Review
 and commit the resulting `dot_config/mise/mise.lock` change.
 
+The `Refresh mise lock` GitHub workflow runs the same lock command nightly and
+collects the result in one pull request from the `mise-lock-bump` branch. Merge
+it, then run `chezmoi update` on each host. A run that only moves
+`uv.lock` timestamps and their digests opens or updates nothing.
+
 `mup` does not update the mise binary. Every host runs the same upstream
 release, pinned by version and per-platform tarball checksum under `mise` in
 [`.chezmoidata/versions.yaml`](../../.chezmoidata/versions.yaml).

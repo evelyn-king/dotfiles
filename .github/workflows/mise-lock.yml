@@ -1,0 +1,88 @@
+# Nightly version of the lock half of `mup`. Changes collect in one rolling PR;
+# hosts pick them up through `chezmoi update` once it is merged.
+name: Refresh mise lock
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mise-lock
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: mise-lock-bump
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the pinned mise
+        run: |
+          version=$(yq -r .mise.version .chezmoidata/versions.yaml)
+          sha=$(yq -r '.mise.sha256."linux-x64"' .chezmoidata/versions.yaml)
+          tarball="$RUNNER_TEMP/mise.tar.gz"
+          curl -fsSL -o "$tarball" "https://github.com/jdx/mise/releases/download/v$version/mise-v$version-linux-x64.tar.gz"
+          echo "$sha  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP"
+
+      - name: Refresh the lock
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MISE_CONFIG_DIR: ${{ github.workspace }}/dot_config/mise
+          MISE_SYSTEM_CONFIG_DIR: ${{ runner.temp }}/mise-system
+        run: |
+          mise="$RUNNER_TEMP/mise/bin/mise"
+          mkdir -p "$MISE_SYSTEM_CONFIG_DIR"
+          # The pipx and npm backends need these to resolve.
+          "$mise" --cd / install --locked uv python node bun
+          "$mise" --cd / lock --global --platform linux-x64 --platform macos-arm64 --platform windows-x64 --bump
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add dot_config/mise/mise.lock dot_config/mise/locks
+          # A re-resolve can change nothing but a uv.lock's cutoff timestamp, and
+          # with it that file's digest in mise.lock. That is not worth a PR.
+          noise=(-I '^exclude-newer = ' -I '^uv = .* digest = "sha256:')
+          if git diff --cached --quiet "${noise[@]}"; then
+            echo "Lock is current."
+            exit 0
+          fi
+          gh auth setup-git
+          export GIT_AUTHOR_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+          # The new commit holds main plus the refreshed lock. When the branch
+          # already exists it is also a parent, so the push is a fast-forward.
+          tree=$(git write-tree)
+          parents=(-p HEAD)
+          if git fetch -q origin "$BRANCH"; then
+            if git diff --quiet "${noise[@]}" FETCH_HEAD "$tree" -- dot_config/mise; then
+              echo "Branch is current."
+              tree=
+            else
+              parents=(-p FETCH_HEAD -p HEAD)
+            fi
+          fi
+          if [ -n "$tree" ]; then
+            commit=$(git commit-tree "$tree" "${parents[@]}" -m "Run mup")
+            git push origin "$commit:refs/heads/$BRANCH"
+          fi
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Run mup" \
+              --body "Nightly mise lock refresh."
+          fi
