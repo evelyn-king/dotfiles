@@ -12,7 +12,7 @@ instead of this page.
 
 ## Before you start
 
-- An Apple Silicon Mac, signed in as the primary account `evelynking`, with
+- An Apple Silicon Mac, signed in as the primary account `evelyn`, with
   admin rights and an internet connection.
 - The Apple Account that owns the App Store apps in `homebrew/Brewfile`.
 - Access to GitHub settings, to register the new SSH key.
@@ -30,7 +30,7 @@ Do the manual sign-ins first, so later steps can run without stopping.
 2. In Terminal, confirm the machine and install the Command Line Tools:
 
    ```bash
-   test "$(uname -m)" = arm64 && test "$(id -un)" = evelynking && echo ok
+   test "$(uname -m)" = arm64 && test "$(id -un)" = evelyn && echo ok
    xcode-select --install
    ```
 
