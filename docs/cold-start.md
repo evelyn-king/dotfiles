@@ -13,86 +13,10 @@ x86_64 and aarch64 Linux, and Ubuntu 26.04 x86_64 headless hosts. Native Windows
 
 ## Apple Silicon macOS
 
-Homebrew owns the macOS packages, declared in `homebrew/Brewfile`. The
-procedure expects the primary account `evelynking`. Confirm the machine before
-changing it:
-
-```bash
-test "$(uname -m)" = arm64
-test "$(id -un)" = evelynking
-xcode-select --install
-```
-
-Wait for the Command Line Tools installation to finish. Install Homebrew and
-use its path for this terminal only. Do not append `brew shellenv` to
-`~/.zprofile`; this repo manages that file and builds the Homebrew paths itself.
-
-```bash
-/bin/bash -c "$(curl -fsSL \
-  https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-brew --version
-brew install chezmoi
-```
-
-The Brewfile declares `chezmoi` too, so Homebrew keeps managing this bootstrap
-copy.
-
-Initialize the public source repo without applying it, then inspect the first
-apply. The apply installs the pinned mise release and its tool set into your
-home directory, and puts `brew-switch` in `~/.local/bin`.
-
-```bash
-chezmoi init https://github.com/evelyn-king/dotfiles.git
-chezmoi source-path
-chezmoi apply --dry-run --refresh-externals=never
-chezmoi apply
-```
-
-If this is an existing Mac, complete the cask adoption procedure in
-[package-lists/macos.md](package-lists/macos.md) first. A Mac that ran the
-former nix-darwin flake follows the migration steps on that page instead of the
-rest of this section.
-
-Sign in to the App Store through the App Store application, using the account
-that owns the Brewfile's `mas` entries. Homebrew cannot install or upgrade them
-otherwise. Xcode is one of them, so expect a multi-gigabyte download during the
-step below, and launch it once afterwards to accept its license.
-
-Install everything the Brewfile declares, then apply again. Some templates
-render differently once their tools are installed. Open a new terminal
-afterwards so the shell picks up the Homebrew paths.
-
-```bash
-"$HOME/.local/bin/brew-switch"
-chezmoi apply
-```
-
-Open AeroSpace once. In System Settings, go to Privacy & Security >
-Accessibility, enable AeroSpace, then restart it. Its managed configuration
-starts it at login from then on. Launch the other managed applications that need
-first-use approval or an account login. If this host will run notebooks,
-build the [Jupyter environments](jupyter.md).
-
-Run a third apply and the final checks:
-
-```bash
-chezmoi apply
-chezmoi status --exclude=scripts
-chezmoi diff --exclude=scripts
-chezmoi apply --dry-run --refresh-externals=never
-dotfiles-doctor
-brew list --cask
-mise doctor
-aerospace list-workspaces --all
-zsh -ic 'bindkey -lL main; printf "KEYTIMEOUT=%s\n" "$KEYTIMEOUT"'
-```
-
-The status and diff commands should print nothing. Excluding scripts checks
-file convergence without listing the hooks that run on every apply. The dry
-run should succeed. `dotfiles-doctor` prints progress and an explicit result for each
-check. Resolve any WARN messages and review SKIP messages for checks that could
-not run. Matching configuration should produce OK results.
+Follow [Set up a new Mac](macos-bootstrap.md). It covers the platform
+prerequisites, Homebrew, the applies, the first-launch approvals, the SSH key
+and the final checks for a new Mac in one page, and links to the existing-Mac
+and nix-darwin procedures in [package-lists/macos.md](package-lists/macos.md).
 
 ## Omarchy 4 x86_64 or aarch64
 

@@ -20,7 +20,8 @@ Apple Silicon macOS, Omarchy 4 on x86_64 and aarch64 (Asahi) Linux, and Ubuntu
 [docs/cold-start.md](docs/cold-start.md) takes a fresh supported host from
 platform prerequisites through source initialization, activation, the repeated
 applies, the manual service setup, and the final checks. It ends with the
-workflows that have not been validated yet.
+workflows that have not been validated yet. For a new Mac, follow
+[docs/macos-bootstrap.md](docs/macos-bootstrap.md) from top to bottom.
 
 ## Apply
 
