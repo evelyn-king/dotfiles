@@ -81,6 +81,7 @@
   `windows-x64`. `mup` exists twice, in `dot_local/bin/executable_mup.tmpl` and
   in `dot_config/powershell/Microsoft.PowerShell_profile.ps1`; keep their
   `--platform` lists identical, since `mise lock` prunes any platform a run omits.
+  `.github/workflows/mise-lock.yml` runs the same lock command nightly.
 - Native Windows packages belong in `[bootstrap.packages]` in
   `dot_config/mise/conf.d/30-windows.toml`, using mise's `winget:` backend.
 - Native Windows has no interpreter for a bash/sh `run_` script, so chezmoi
@@ -121,6 +122,8 @@
 - `python3 .chezmoitemplates/test_omarchy_services.py` renders the Omarchy
   service hook and runs it against fake `omarchy`, `tailscale` and system
   commands; it makes no system changes.
+- `python3 .chezmoitemplates/test_mise_lock_workflow.py` checks that the nightly
+  lock workflow and `mup` run the same lock command.
 - For changes that affect installation, run
   `chezmoi apply --dry-run --refresh-externals=never` and verify the rendered
   dotfiles.
