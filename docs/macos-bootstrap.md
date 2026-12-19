@@ -94,9 +94,8 @@ shell that uses the managed configuration.
 
 macOS needs a person to approve a few things once:
 
-- **AeroSpace:** open it, then in System Settings go to Privacy & Security >
-  Accessibility, turn AeroSpace on, and restart it. The managed configuration
-  starts it at every login after that.
+- **Spaceman:** run `open /Applications/Spaceman.app`, then approve any
+  permission prompt it raises in System Settings > Privacy & Security.
 - **Everything else:** open the other installed apps that need an account
   sign-in or a permission prompt, for example 1Password.
 
@@ -144,7 +143,6 @@ chezmoi apply --dry-run --refresh-externals=never
 dotfiles-doctor
 mise doctor
 brew list --cask
-aerospace list-workspaces --all
 zsh -ic 'bindkey -lL main; printf "KEYTIMEOUT=%s\n" "$KEYTIMEOUT"'
 ```
 
@@ -155,7 +153,6 @@ You should see:
 - an `OK` for each `dotfiles-doctor` check. Fix any `WARN`, and read any `SKIP`
   to see which check could not run,
 - no problems reported by `mise doctor`,
-- a list of workspaces from AeroSpace, which means it is running,
 - `bindkey -A viins main` and `KEYTIMEOUT=2` from the last command, which mean
   zsh started with the managed vi keymap.
 

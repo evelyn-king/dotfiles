@@ -56,7 +56,7 @@ paths itself; [shell-startup.md](../shell-startup.md) explains why.
 ## Third-party taps
 
 Homebrew refuses to load a cask or formula from an untrusted tap. Declare each
-third-party entry with its full tap name and `trusted: true`, as the AeroSpace
+third-party entry with its full tap name and `trusted: true`, as the Spaceman
 cask is. `brew-switch` records that trust before it installs
 anything, and its cleanup resets Homebrew's trust store to exactly the entries
 the Brewfile declares.
@@ -74,9 +74,8 @@ under their own updaters despite advertising `auto_updates`. The Brewfile marks
 them inline. Close a greedy cask's application before running `brew-switch`,
 since an upgrade can replace a running bundle.
 
-AeroSpace starts at login after its first launch, but macOS still requires a
-one-time Accessibility approval. The cold-start guide records that handoff and
-the command that verifies the running application.
+Spaceman needs a first launch and any macOS permission approval by hand. The
+cold-start guide records that handoff.
 
 ## Adopt existing applications
 

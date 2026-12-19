@@ -110,7 +110,7 @@ cask "font-hack-nerd-font"
 # update themselves, and opt individual casks back in with `greedy: true`.
 #
 # Non-greedy upgrades still cover the casks that lack `auto_updates`, such as
-# aerospace, basictex, dot and the font casks above.
+# basictex, dot and the font casks above.
 
 # --- security and credentials ---
 cask "1password"
@@ -121,7 +121,7 @@ cask "bitwarden"
 # date while installed by hand, despite both advertising `auto_updates`.
 # Non-greedy would recreate the conditions they rotted under, so Homebrew
 # forces these two.
-cask "nikitabobko/tap/aerospace", trusted: true
+cask "anomalyco/tap/spaceman", trusted: true
 cask "bartender", greedy: true
 cask "raycast"
 

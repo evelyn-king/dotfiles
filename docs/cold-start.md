@@ -365,7 +365,7 @@ the first host that relies on them.
   [existing-application adoption](package-lists/macos.md#adopt-existing-applications)
   on a disposable copy, and whether `dotfiles-doctor` reports undeclared and
   missing Homebrew packages.
-- macOS GUI: AeroSpace Accessibility and login startup, its window shortcuts,
+- macOS GUI: Spaceman permissions and login startup,
   PATH in GUI editor subprocesses, and Shift+Enter in the terminal through tmux.
 - Rancher Desktop container run and build. `shell-env.sh` sets
   `DOCKER_DEFAULT_PLATFORM=linux/amd64`; confirm that is the intended
