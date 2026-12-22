@@ -29,7 +29,7 @@ npm.package_manager = "bun"
 # This has to live in config rather than in `mup`'s environment: `mise lock`
 # and `mise install` both consult it, and a waiver applied to only the first
 # bumps the lockfile to a version the second (and `chezmoi apply`) refuses.
-minimum_release_age_excludes = ["claude", "codex", "opencode", "pi"]
+minimum_release_age_excludes = ["claude", "codex", "pi"]
 
 upgrade.auto_prune = false
 
@@ -46,7 +46,6 @@ uv = "0.13.12"
 # --- coding agents ----------------------------------------------------------
 claude = "latest"
 codex = "latest"
-opencode = "latest"
 pi = "latest"
 
 # --- python tooling ---------------------------------------------------------
