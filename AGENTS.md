@@ -57,6 +57,9 @@
   detection in `.chezmoitemplates/ubuntu-detect.tmpl`. The Ubuntu before-hook
   applies native files/packages, including its APT recommendation policy; the
   shared tool hook applies tools only. Chezmoi owns dotfiles and shell startup.
+- NixOS support targets x86_64 headless hosts. Keep distribution detection in
+  `.chezmoitemplates/nixos-detect.tmpl`. The host's NixOS configuration owns
+  system packages; do not add a NixOS package hook here.
 - Keep mise declarations as plain TOML: installation and locking read the
   source files directly, without chezmoi rendering.
 - `dot_config/mise/mise.lock` and `homebrew/Brewfile` are repo content. Never

@@ -1,0 +1,5 @@
+{{- /* NixOS support currently targets x86_64 headless hosts. The host's own
+NixOS configuration owns system packages, so no hook here installs any. */ -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   if eq (.chezmoi.osRelease.id | default "") "nixos" -}}true{{- end -}}
+{{- end -}}

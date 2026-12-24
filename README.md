@@ -12,8 +12,8 @@ Dotfiles managed directly with `chezmoi`.
 
 ## Supported platforms
 
-Apple Silicon macOS, Omarchy 4 on x86_64 Linux, Ubuntu 26.04 on x86_64 headless
-development hosts, and native Windows on x64.
+Apple Silicon macOS, Omarchy 4 on x86_64 Linux, Ubuntu 26.04 and NixOS on
+x86_64 headless development hosts, and native Windows on x64.
 
 ## Cold start
 
@@ -52,14 +52,16 @@ Package ownership depends on the host.
 | Apple Silicon macOS | Homebrew, declared in `homebrew/Brewfile` | Homebrew casks and App Store apps | mise |
 | Omarchy 4 x86_64 | pacman and the AUR, via Omarchy | Omarchy | mise |
 | Ubuntu 26.04 x86_64 | APT, via mise bootstrap | Headless | mise |
+| NixOS x86_64 | The host's NixOS configuration | Headless | mise |
 | Native Windows x64 | winget, via mise bootstrap | winget | mise |
 
 mise installs the shared versioned tools on every supported host. Linux and
 Windows apply hooks also restore missing native packages without removing
 packages installed by hand. See [macOS packages](docs/package-lists/macos.md),
-[Omarchy packages](docs/package-lists/omarchy-linux.md), and
-[Ubuntu packages](docs/package-lists/ubuntu-linux.md) for native package
-ownership, and [mise tools](docs/package-lists/mise.md) for versioned tools.
+[Omarchy packages](docs/package-lists/omarchy-linux.md),
+[Ubuntu packages](docs/package-lists/ubuntu-linux.md), and
+[NixOS packages](docs/package-lists/nixos.md) for native package ownership, and
+[mise tools](docs/package-lists/mise.md) for versioned tools.
 
 ### mise
 

@@ -8,7 +8,10 @@ that first command offline, copy a populated chezmoi cache from a machine you
 trust.
 
 The supported deployment targets are Apple Silicon macOS, Omarchy 4 on
-x86_64 Linux, Ubuntu 26.04 x86_64 headless hosts, and native Windows on x64.
+x86_64 Linux, Ubuntu 26.04 and NixOS x86_64 headless hosts, and native Windows
+on x64. For NixOS, set up the host as described in
+[NixOS packages](package-lists/nixos.md), then run
+`chezmoi init --apply https://github.com/evelyn-king/dotfiles.git`.
 
 ## Apple Silicon macOS
 

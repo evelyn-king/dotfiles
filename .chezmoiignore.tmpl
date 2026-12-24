@@ -3,6 +3,7 @@
        edit .chezmoitemplates/omarchy-detect.tmpl, not this. */ -}}
 {{- $omarchy := includeTemplate "omarchy-detect.tmpl" . -}}
 {{- $ubuntu := includeTemplate "ubuntu-detect.tmpl" . -}}
+{{- $nixos := includeTemplate "nixos-detect.tmpl" . -}}
 
 # Repo content, not dotfiles: read from the source tree, never applied to $HOME.
 AGENTS.md
@@ -30,8 +31,9 @@ homebrew
 
 {{- if not $ubuntu }}
 05-bootstrap-ubuntu.sh
-{{- else }}
-# Ubuntu is a headless deployment target.
+{{- end }}
+{{- if or $ubuntu $nixos }}
+# Ubuntu and NixOS are headless deployment targets.
 .config/ghostty/**
 .config/zed/**
 .config/rex/**
