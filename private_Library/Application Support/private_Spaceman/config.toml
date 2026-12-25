@@ -1,0 +1,32 @@
+# Spaceman configuration.
+version = 1
+
+[shortcuts]
+modifier = "ctrl"
+
+# Plain Ctrl-H/J/K/L and Ctrl-Tab belong to Vim, zellij, Rex, the shell and tab
+# switching, and a global shortcut would take them from every app. Those
+# Spaceman actions use Ctrl-Alt instead.
+[shortcuts.bindings]
+"ctrl+h" = "none"
+"ctrl+j" = "none"
+"ctrl+k" = "none"
+"ctrl+l" = "none"
+"ctrl+tab" = "none"
+"ctrl+shift+tab" = "none"
+"ctrl+alt+h" = "focus left"
+"ctrl+alt+j" = "focus down"
+"ctrl+alt+k" = "focus up"
+"ctrl+alt+l" = "focus right"
+"ctrl+alt+tab" = "back-and-forth"
+"ctrl+alt+shift+tab" = "move-workspace next"
+
+[settings.gaps]
+inner = 4
+top = 4
+bottom = 4
+left = 4
+right = 4
+
+[labs]
+dim_inactive_displays = true

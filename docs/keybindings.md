@@ -124,3 +124,29 @@ key that behaves differently is worse than a key that does nothing.
   old advice to run one predates Vim clearing the flag itself. Flow control is
   still on at the shell prompt, where Ctrl-S pauses output until Ctrl-Q.
 
+## Spaceman on macOS
+
+Spaceman's shortcuts are global, so they win over whichever app has focus. The
+modifier is plain `Ctrl`. The exceptions stay on `Ctrl-Alt`, which leaves
+`<C-h/j/k/l>` to the editors, zellij, Rex and the shell, and `Ctrl-Tab` to tab
+switching.
+
+| Key | Action |
+| --- | --- |
+| `Ctrl-1` through `0` | Switch to workspace 1 through 10 |
+| `Ctrl-Shift-1` through `0` | Move the window to a workspace |
+| `Ctrl-Alt-H/J/K/L` | Focus left/down/up/right |
+| `Ctrl-Shift-H/J/K/L` | Move the tile left/down/up/right |
+| ``Ctrl-` ``, ``Ctrl-Shift-` `` | Focus the next / previous window |
+| `Ctrl-Slash` | Flip the split |
+| `Ctrl-Minus`, `Ctrl-Equal` | Shrink / grow the tile |
+| `Ctrl-Shift-F` | Toggle the fullscreen layout |
+| `Ctrl-Shift-Space` | Float or tile the window |
+| `Ctrl-Alt-Tab` | Switch to the previous workspace |
+| `Ctrl-Alt-Shift-Tab` | Move the workspace to the next display |
+
+A workspace named with a letter also claims `Ctrl` plus that letter, so avoid
+letters the shell or zellij uses. The config is
+`private_Library/Application Support/Spaceman/config.toml`. Changes made in
+Spaceman's Settings window go to the live file; copy them back with
+`chezmoi re-add`.
