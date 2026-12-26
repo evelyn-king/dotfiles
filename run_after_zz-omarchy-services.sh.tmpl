@@ -2,7 +2,9 @@
 
 # Set up Tailscale, Dropbox and 1Password with Omarchy's own service
 # installers, the scripts its Install > Service menu runs, and keep Superwhisper
-# as the dictation backend in place of Voxtype. Installing the
+# as the dictation backend in place of Voxtype. It also finishes Hermes, whose
+# package is only the desktop app: Omarchy's installer adds the runtime under
+# ~/.hermes and the `hermes` command. Installing the
 # packages alone leaves out what those scripts add: Dropbox's tray
 # dependency, a Dropbox daemon started inside the desktop session through
 # uwsm-app, the tailscaled unit, the tailnet login, operator access for the
@@ -140,6 +142,12 @@ switch_dictation() {
   fi
 }
 
+# Omarchy's own check: the package, the runtime and the command all work.
+hermes_gap() {
+  omarchy install hermes cli --check >/dev/null 2>&1 && return 1
+  echo "the Hermes runtime or command is not ready"
+}
+
 interactive_desktop() {
   [[ -t 0 && -n ${WAYLAND_DISPLAY:-} ]]
 }
@@ -179,6 +187,8 @@ service_setup 1Password onepassword_gap 1password
 setup Superwhisper dictation_gap \
   "omarchy install dictation superwhisper && omarchy remove dictation voxtype" \
   switch_dictation
+setup Hermes hermes_gap "omarchy install hermes cli --now" \
+  omarchy install hermes cli --now
 
 exit "$status"
 {{- else }}

@@ -66,8 +66,8 @@ sudo systemctl reboot
 
 After logging back in, run the second apply to resolve executable paths in
 templates against the installed tools. Run it from a terminal in the desktop
-session: it also runs Omarchy's Tailscale, Dropbox and 1Password installers,
-which need the browser login and sudo described in
+session: it also runs Omarchy's Tailscale, Dropbox, 1Password and Hermes
+installers, which need the browser login and sudo described in
 [package-lists/omarchy-linux.md](package-lists/omarchy-linux.md). Then build the
 [Jupyter environments](jupyter.md) if this host will run notebooks.
 
@@ -152,8 +152,8 @@ chezmoi apply
 
 The Ubuntu before-hook disables APT recommendations globally, then restores
 native packages with their required dependencies. After writing dotfiles,
-chezmoi installs the locked mise tools and trusts the managed project-root
-environment. Ubuntu skips the desktop configs.
+chezmoi installs the locked mise tools, trusts the managed project-root
+environment and installs Hermes Agent. Ubuntu skips the desktop configs.
 
 Set the login shell, then reconnect so SSH starts the managed zsh environment:
 

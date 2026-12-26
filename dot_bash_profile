@@ -3,3 +3,7 @@
 # gets for free from .zshenv/.zshrc.
 
 [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+
+# Hermes Agent's installer appends a PATH line to this file unless a line like
+# the no-op below is present. ~/.bashrc sets PATH.
+: 'PATH=~/.local/bin is set in .chezmoitemplates/shell-path.sh'

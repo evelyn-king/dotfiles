@@ -139,6 +139,9 @@ cask "zed"
 # --- AI assistants ---
 cask "chatgpt"
 cask "claude"
+# The app bundles the Hermes Agent runtime. Upstream does not support the
+# hermes-agent formula, which trails its releases.
+cask "hermes-desktop"
 
 # --- notes, tasks and reference ---
 cask "dot"

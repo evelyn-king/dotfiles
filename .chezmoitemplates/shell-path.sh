@@ -92,6 +92,10 @@ done
 
 PATH=$__path_new
 export PATH
+# Hermes Agent's installer appends its own PATH line to any startup file with no
+# line that matches PATH=.*\.local/bin, which would edit the files chezmoi
+# manages. This no-op matches. ~/.zprofile and ~/.bash_profile carry it too.
+: 'PATH=~/.local/bin is set above'
 unset __dir __path_new __path_rest
 
 # path_helper manages MANPATH too, so it belongs here for the same reason.
