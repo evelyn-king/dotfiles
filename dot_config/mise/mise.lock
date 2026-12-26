@@ -307,27 +307,27 @@ backend = "npm:tree-sitter-cli"
 specifiers = ["0.27.2"]
 
 [[tools.pi]]
-version = "1.11.0"
+version = "1.12.0"
 backend = "aqua:earendil-works/pi"
 specifiers = ["latest"]
 
 [tools.pi."platforms.linux-x64"]
-checksum = "sha256:347e2f9f2a33eca08b60587e227ea9262772bf1f344708a9b7fc31f7d2bcb6ba"
+checksum = "sha256:993e539ef8b49a0b90e6ea2bf343521af1f340917e4bbeef66c30b71711a0966"
 checksum_source = "mise-versions"
-url = "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/918081524"
+url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/942113489"
 
 [tools.pi."platforms.macos-arm64"]
-checksum = "sha256:44628583b354ea6ed3652befc8fbedffdea637086cd845d2e10e8347f2436621"
+checksum = "sha256:fbf4a8baf545d3f020c75f69bc4a4222ccad5c30a526c17d54716d7c7069f208"
 checksum_source = "mise-versions"
-url = "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/918081515"
+url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/942113483"
 
 [tools.pi."platforms.windows-x64"]
-checksum = "sha256:551ef784e8cb1e9ad72fe0ba266302072517794e695db2463c1b6f5a39115811"
+checksum = "sha256:e5a6085dabaeb534bf3893efab2976c56513dc14b61434e8e70c62af624950ee"
 checksum_source = "mise-versions"
-url = "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/918081672"
+url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-x64.zip"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/942113661"
 
 [[tools."pipx:black"]]
 version = "26.10.1"
@@ -339,7 +339,7 @@ uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:5c0ef47b3b8b83eed16bf
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:5fbbb2f1a7efceacd82e06f1c7e561c250f7935960afed6f77233190ef8533dd" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:15e5561ae6f997deb68066908a19e48fca1e6994450b983f61209da9c186f669" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
@@ -357,7 +357,7 @@ uv = { path = "locks/pipx-mypy/2.4.1", digest = "sha256:53f53ec6b6bdeefede4b6643
 version = "4.7.0"
 backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
-uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:4f7d3f9826156bb6421bbc85f556cfbbc0641231996aa6d9746cb3530c6ce4c6" }
+uv = { path = "locks/pipx-pre-commit/4.7.0~2899f560", digest = "sha256:b360e9816e631cda75e1a5b8002737e76dad3df97541f8f18f09eed83202633e" }
 
 [tools."pipx:pre-commit".options]
 with = '["pre-commit-uv"]'
