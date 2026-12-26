@@ -10,6 +10,15 @@ mise:
     linux-x64: 5f70c8b281b4b1d1a4e69c4e80ae9f41c3fe80c5adaf7078ea11411a43e2dd5d
     macos-arm64: 67b3b4ed4cbef2b67f077ca2f418886bc0ede86c88dcd606d8a7c3c908046b1a
 
+# Upstream's Hermes Agent installer, run on Ubuntu by
+# run_after_zz-install-hermes. This pins the script, not Hermes: it installs the
+# latest stable release, and `hermes update` moves it from there. Take the commit
+# from a release tag and the checksum from scripts/install.sh at that commit.
+hermes:
+  installer:
+    commit: 4f19896848cf7d09d934ec99c12f1c2e6c7de6ec # v1.1.1
+    sha256: 4ce214a9ab9b862c1c950f2fa7fc5cb7d8da4e62fae82e3f775e82ce8ed0265c
+
 # Omarchy's stock themes and colour templates for the Windows theme switcher
 # (docs/windows-themes.md). Bump the commit to pick up new themes.
 omarchy:

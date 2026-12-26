@@ -71,6 +71,17 @@ case "$1 $2" in
     cat "$STATE/pkgs-left" > "$STATE/pkgs-missing" 2>/dev/null || true
     echo superwhisper > "$STATE/dictation"
     ;;
+  "install hermes")
+    case "$3 $4" in
+      "cli --check") [ -e "$STATE/hermes-ready" ]; exit ;;
+      "cli --now") ;;
+      *) exit 99 ;;
+    esac
+    echo hermes >> "$CALL_LOG"
+    [ -z "${FAIL_INSTALL:-}" ] || exit 1
+    [ -z "${PARTIAL_INSTALL:-}" ] || exit 0
+    touch "$STATE/hermes-ready"
+    ;;
   "remove dictation")
     echo remove-dictation >> "$CALL_LOG"
     [ "$3" = voxtype ] || exit 99
@@ -157,7 +168,8 @@ class OmarchyServicesTests(unittest.TestCase):
     def complete(self):
         """Put every service in its fully configured state, with Chromium."""
         for flag in ("ts-enabled", "ts-receive", "plugin-omarchy.tailscale",
-                     "plugin-omarchy.dropbox", "dropbox-running"):
+                     "plugin-omarchy.dropbox", "dropbox-running",
+                     "hermes-ready"):
             (self.state / flag).touch()
         (self.state / "dictation").write_text("superwhisper\n")
         (self.state / "voxtype-installed").unlink(missing_ok=True)
@@ -305,6 +317,16 @@ class OmarchyServicesTests(unittest.TestCase):
                     expected.append("remove-dictation")
                 self.assertEqual(calls, expected)
 
+    def test_unready_hermes_runs_only_the_hermes_installer(self):
+        (self.state / "hermes-ready").unlink()
+        result, calls = self.run_hook(tty=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("omarchy install hermes cli --now", result.stderr)
+        self.assertEqual(calls, [])
+        result, calls = self.run_hook()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls, ["hermes"])
+
     def test_voxtype_is_removed_after_the_switch(self):
         (self.state / "dictation").write_text("voxtype\n")
         (self.state / "voxtype-installed").touch()
@@ -336,7 +358,8 @@ class OmarchyServicesTests(unittest.TestCase):
         result, calls = self.run_hook()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(calls,
-                         ["tailscale", "dropbox", "1password", "dictation"])
+                         ["tailscale", "dropbox", "1password", "dictation",
+                          "hermes"])
         self.assertTrue((self.extensions / EXTENSION).exists())
 
     def test_non_interactive_apply_reports_without_installing(self):

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+# Install Hermes Agent on headless Ubuntu with upstream's installer.
+#
+# Upstream supports no APT, PyPI or mise install, only this script, which makes
+# a checkout under ~/.hermes that `hermes update` moves forward. The installer
+# itself is pinned in .chezmoidata/versions.yaml; the Hermes it installs is the
+# latest stable release. macOS and Omarchy get the desktop app from
+# homebrew/Brewfile and .chezmoidata/packages.yaml instead.
+#
+# Once an install has completed this does nothing, so Hermes owns its updates.
+# Sorted after the mise hook, so a failure here cannot stop the tool install.
+
+{{- $ubuntu := includeTemplate "ubuntu-detect.tmpl" . }}
+
+set -euo pipefail
+
+{{ if $ubuntu -}}
+runtime="${HERMES_HOME:-$HOME/.hermes}/hermes-agent"
+# The installer writes the marker last, so an interrupted install is retried.
+if [ -f "$runtime/.hermes-bootstrap-complete" ] && [ -x "$runtime/.hermes/bin/hermes" ]; then
+  exit 0
+fi
+
+commit={{ .hermes.installer.commit | quote }}
+sha256={{ .hermes.installer.sha256 | quote }}
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+curl --proto '=https' --tlsv1.2 -fsSL -o "$work/install.sh" \
+  "https://raw.githubusercontent.com/NousResearch/hermes-agent/$commit/scripts/install.sh"
+actual=$(sha256sum -- "$work/install.sh" | awk '{ print $1 }')
+if [ "$actual" != "$sha256" ]; then
+  echo "hermes: checksum mismatch for install.sh (expected $sha256, got $actual)." >&2
+  exit 1
+fi
+
+# These hosts are headless, so leave out Chromium and the desktop-control
+# driver. Hermes remembers both choices; `hermes pm install chromium` undoes the
+# first. Accounts, API keys and the gateway service stay manual.
+echo "hermes: installing the latest stable release into $runtime"
+bash "$work/install.sh" --non-interactive --skip-browser --skip-computer-use </dev/null
+{{- else }}
+exit 0
+{{- end }}

@@ -165,6 +165,16 @@ omarchy default dictation # superwhisper
 pacman -Qq voxtype-bin    # package not found
 ```
 
+The `hermes-desktop` package holds only the desktop app. The same hook runs
+Omarchy's installer for the rest, the runtime under `~/.hermes` and the `hermes`
+command, which takes several minutes the first time. `hermes update` moves the
+runtime afterwards. To run or check it by hand:
+
+```bash
+omarchy install hermes cli --now
+hermes --version
+```
+
 The shared manifest does not manage Ollama. Its CPU, NVIDIA, AMD and Vulkan
 packages are per-machine choices, and most hosts do not need one. On a host that
 does, choose the package and model locally, then verify the service:

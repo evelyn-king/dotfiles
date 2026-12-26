@@ -1,2 +1,6 @@
 # Environment setup runs in ~/.zshenv. Interactive setup and final PATH
 # ordering run in ~/.zshrc after macOS path_helper has finished.
+
+# Hermes Agent's installer appends a PATH line to this file unless a line like
+# the no-op below is present. ~/.zshrc sets PATH.
+: 'PATH=~/.local/bin is set in .chezmoitemplates/shell-path.sh'

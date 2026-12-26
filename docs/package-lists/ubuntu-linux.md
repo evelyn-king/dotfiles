@@ -24,6 +24,16 @@ The mise tool hook runs separately against the committed source-tree lock.
 Ubuntu shares the existing `linux-x64` artifacts with Omarchy. The lock remains
 in the source tree and is never applied to the home directory.
 
+Hermes Agent has no APT package, and upstream does not support installing it from
+PyPI. `run_after_zz-install-hermes.sh.tmpl` runs upstream's own installer, pinned
+by commit and checksum in
+[`.chezmoidata/versions.yaml`](../../.chezmoidata/versions.yaml), until an
+install completes. It installs the latest stable release under `~/.hermes`,
+without Chromium or the desktop-control driver. After that the hook does nothing
+and `hermes update` owns the version. Run `hermes setup` once on each host to
+choose a provider, and `hermes gateway install` only where you want the
+background service.
+
 Keep native build dependencies and terminal applications in the Ubuntu package
 declarations. A tool moved to mise must lose its explicit declaration from the
 native package lists. Native Python is an OS dependency; the development

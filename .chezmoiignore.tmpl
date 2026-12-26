@@ -31,6 +31,7 @@ homebrew
 
 {{- if not $ubuntu }}
 05-bootstrap-ubuntu.sh
+zz-install-hermes.sh
 {{- end }}
 {{- if or $ubuntu $nixos }}
 # Ubuntu and NixOS are headless deployment targets.
@@ -40,6 +41,9 @@ homebrew
 {{- end }}
 
 {{- if ne .chezmoi.os "darwin" }}
+# macOS app settings, such as Spaceman's.
+Library
+Library/**
 .config/agent-cli/config.toml
 .local/bin/brew-switch
 {{- end }}

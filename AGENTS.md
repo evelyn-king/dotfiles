@@ -48,6 +48,12 @@
   platform. `gcloud` is split the same way: winget owns it on native
   Windows, where mise's archive needs Developer Mode to extract, and mise owns
   it everywhere else.
+- Hermes Agent is not a mise tool: upstream supports only its desktop app and its
+  own installer. The Brewfile and the Omarchy package list own `hermes-desktop`,
+  and `run_after_zz-install-hermes.sh.tmpl` runs the installer pinned under
+  `hermes` in `.chezmoidata/versions.yaml` on Ubuntu. Keep the no-op `PATH=` line
+  in `shell-path.sh`, `dot_zprofile` and `dot_bash_profile`; without it that
+  installer edits the managed startup files.
 - Pin the mise binary itself under `mise` in `.chezmoidata/versions.yaml`, with
   a checksum per platform. `run_before_00-install-mise.sh.tmpl` installs it into
   `~/.local/bin` on every POSIX host; mise on native Windows is not pinned. Other
@@ -115,6 +121,9 @@
   policy.
 - `python3 .chezmoitemplates/test_ubuntu_bootstrap.py` renders and exercises the
   Ubuntu bootstrap hook with a fake mise executable; it makes no system changes.
+- `python3 .chezmoitemplates/test_hermes_install.py` renders the Ubuntu Hermes hook
+  and runs it against a fake installer in a temporary home, offline. It also
+  checks that the startup files already satisfy the installer's PATH check.
 - `python3 .chezmoitemplates/test_mise_install.py` renders the mise install hook
   and runs it against a fake release in a temporary home, offline.
 - `python3 .chezmoitemplates/test_mise_untracked.py` renders `mise-untracked` and
