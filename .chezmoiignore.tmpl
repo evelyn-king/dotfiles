@@ -57,6 +57,9 @@ install-omarchy-packages.sh
 .config/omarchy/**
 # Desktop session environment, read by uwsm at login.
 .config/uwsm/**
+# Read by the Arch package's Obsidian wrapper; selects gnome-keyring on Hyprland.
+.config/obsidian
+.config/obsidian/**
 {{- end }}
 
 {{- if ne .chezmoi.os "linux" }}
