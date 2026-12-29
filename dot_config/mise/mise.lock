@@ -339,7 +339,7 @@ uv = { path = "locks/pipx-black/26.10.1", digest = "sha256:5c0ef47b3b8b83eed16bf
 version = "4.1.0"
 backend = "pipx:conda-lock"
 specifiers = ["4.1.0"]
-uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:15e5561ae6f997deb68066908a19e48fca1e6994450b983f61209da9c186f669" }
+uv = { path = "locks/pipx-conda-lock/4.1.0", digest = "sha256:91f1bd3973f400af05a8af114a3880f5035530bac188b4144d1dc957f504fc7c" }
 
 [[tools."pipx:conda-package-handling"]]
 version = "2.6.0"
