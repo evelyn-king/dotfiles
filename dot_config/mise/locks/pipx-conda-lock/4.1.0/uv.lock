@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-28T17:14:59.654635873Z"
+exclude-newer = "2026-12-30T17:10:51.882419782Z"
 
 [[package]]
 name = "annotated-types"
@@ -621,7 +621,7 @@ wheels = [
 
 [[package]]
 name = "ensureconda"
-version = "1.8.0"
+version = "1.9.0"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "appdirs" },
@@ -631,9 +631,9 @@ dependencies = [
     { name = "packaging" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/73/636b6169547a710ba12bc01df98644a9ab201bf1e371ce3af99774ab04b1/ensureconda-1.8.0.tar.gz", hash = "sha256:9ccb510f65d3618a9e5a8143b34306f687d73e86383e130b6fc1ba243bce6438", size = 26176, upload-time = "2026-12-01T00:13:26.819Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/74/d793e83b8d7f6188223408cc0982619fe9e51496e45a14ebbe563b0f7bbf/ensureconda-1.9.0.tar.gz", hash = "sha256:f278f37fdbd0f0c7ccbc4dbd1acd9a1f9bee8b936ee6c5c78884e079342a0d63", size = 27052, upload-time = "2026-12-29T22:24:53.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/cb/2232f6218a985026117e10b8d0b5ad2bfd584b3d5e5569748c54736efdc1/ensureconda-1.8.0-py3-none-any.whl", hash = "sha256:2a461df460e2bc83ca86224b093b4e86e906abe94cce5de8edf96625c8221dce", size = 30085, upload-time = "2026-12-01T00:13:26.003Z" },
+    { url = "https://files.pythonhosted.org/packages/03/ec/6916af5110eb3abf20e5f3a4743991d20bb47f7421b60c8bceebff7b4d4f/ensureconda-1.9.0-py3-none-any.whl", hash = "sha256:9137f581ab74bcf7686dae0b7407ba6d97eb9989862e1b79457c19bc3e0a9239", size = 31110, upload-time = "2026-12-29T22:24:52.892Z" },
 ]
 
 [[package]]
