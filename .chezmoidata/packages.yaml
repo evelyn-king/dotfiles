@@ -21,7 +21,6 @@ omarchyPackages:
     - ghostty
     - git-delta
     - graphviz
-    - hermes-desktop
     - hyperfine
     - ipp-usb
     - keychain
