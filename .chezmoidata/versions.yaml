@@ -18,12 +18,12 @@ omarchy:
 plugins:
   vim:
     gruvbox:
-      url: https://github.com/morhetz/gruvbox/archive/697c00291db857ca0af00ec154e5bd514a79191f.tar.gz
+      url: https://github.com/morhetz/gruvbox/archive/ef8864bb42bf244f0295d1c5a403b27e3d139695.tar.gz
       include:
         - "*/autoload/**"
         - "*/colors/**"
     nerdcommenter:
-      url: https://github.com/preservim/nerdcommenter/archive/a462bbda1e26f44fb3d3eb9d9d1c6a07aa98e665.tar.gz
+      url: https://github.com/preservim/nerdcommenter/archive/99b7a8dfa9dbb3a227b193c8909997ce85b3dbae.tar.gz
       include:
         - "*/autoload/**"
         - "*/doc/**"
@@ -40,7 +40,7 @@ plugins:
         - "*/plugin/**"
         - "*/syntax/**"
     vim_airline:
-      url: https://github.com/vim-airline/vim-airline/archive/192c2c7e8e58fcc771b1959e633b963984319a7c.tar.gz
+      url: https://github.com/vim-airline/vim-airline/archive/604c57ef41aa0a8285afa02eb53f778182e5a210.tar.gz
       include:
         - "*/autoload/**"
         - "*/doc/**"
